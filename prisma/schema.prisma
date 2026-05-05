@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL")
+}
+
+model Produit {
+  id          String   @id @default(cuid())
+  nom         String
+  description String
+  prix        Float
+  categorie   String
+  gamme       String?
+  image       String?
+  badge       String?
+  stock       Int      @default(100)
+  actif       Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Commande {
+  id         String          @id @default(cuid())
+  reference  String          @unique @default(cuid())
+  items      Json
+  total      Float
+  statut     StatutCommande  @default(EN_ATTENTE)
+  clientTel  String?
+  clientNom  String?
+  note       String?
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+}
+
+enum StatutCommande {
+  EN_ATTENTE
+  CONFIRME
+  PAYE
+  EXPEDIE
+  ANNULE
+}
+
+// schema.prisma
+model Newsletter {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
