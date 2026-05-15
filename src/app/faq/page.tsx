@@ -73,7 +73,7 @@ const categories = [
       },
       {
         q: 'Où sont fabriqués les produits ?',
-        r: 'Tous nos produits sont fabriqués en France, dans des laboratoires certifiés respectant les normes européennes les plus strictes. La formulation, la fabrication et le contrôle qualité sont réalisés en France.',
+        r: 'Tous nos produits ont été fabriqués en France, dans des laboratoires certifiés respectant les normes européennes les plus strictes. La formulation, la fabrication et le contrôle qualité sont réalisés en France.',
       },
       {
         q: 'Quelle est la durée de conservation des produits ?',
@@ -304,7 +304,7 @@ export default function FAQPage() {
         </div>
 
         {/* CTA Contact Bas de Page (Grid Responsif) */}
-        <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center className px-6 py-8 sm:p-10" style={{ background: 'var(--dark)' }}>
+        <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center px-6 py-8 sm:p-10" style={{ background: 'var(--dark)' }}>
           <div>
             <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '12px', marginTop: 0 }}>
               Besoin d'aide ?
@@ -321,7 +321,7 @@ export default function FAQPage() {
               href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}`}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ display: 'flex', alignItems: 'center', justifyOrigin: 'center', justifyContent: 'center', gap: '12px', padding: '16px 24px', background: '#25D366', color: 'white', textDecoration: 'none', fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: 500 }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', padding: '16px 24px', background: '#25D366', color: 'white', textDecoration: 'none', fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: 500 }}
             >
               <span style={{ fontSize: '20px' }}>📲</span>
               Contacter sur WhatsApp
