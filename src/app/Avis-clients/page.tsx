@@ -2,7 +2,19 @@
 
 import { useState } from 'react'
 
-const avis = [
+interface Avis {
+  id: number
+  nom: string
+  ville: string
+  note: number
+  produit: string
+  date: string
+  texte: string
+  verifie: boolean
+  phototype: string
+}
+
+const avisInitial: Avis[] = [
   {
     id: 1,
     nom: 'Aminata K.',
@@ -139,24 +151,29 @@ const avis = [
 
 const NOTES = [5, 4, 3, 2, 1]
 const PHOTOTYPES = ['Tous', 'I', 'II', 'III', 'IV', 'V', 'VI']
-
-// Stats globales
-const totalAvis = avis.length
-const moyenneNote = (avis.reduce((s, a) => s + a.note, 0) / totalAvis).toFixed(1)
-const repartition = NOTES.map((n) => ({
-  note: n,
-  count: avis.filter((a) => a.note === n).length,
-  pct: Math.round((avis.filter((a) => a.note === n).length / totalAvis) * 100),
-}))
+const PHOTOTYPE_COLORS = ['#F5DEB3', '#E8C99A', '#D2A679', '#C08050', '#8B5E3C', '#5C3317']
 
 export default function AvisClientsPage() {
+  const [listeAvis, setListeAvis] = useState<Avis[]>(avisInitial)
   const [filterNote, setFilterNote] = useState<number | null>(null)
   const [filterPhototype, setFilterPhototype] = useState('Tous')
   const [showForm, setShowForm] = useState(false)
   const [formData, setFormData] = useState({ nom: '', ville: '', produit: '', note: 5, texte: '', phototype: 'III' })
   const [submitted, setSubmitted] = useState(false)
 
-  const avisFiltres = avis.filter((a) => {
+  // Recalcul dynamique des stats basé sur l'état local complet
+  const totalAvis = listeAvis.length
+  const moyenneNote = totalAvis > 0 ? (listeAvis.reduce((s, a) => s + a.note, 0) / totalAvis).toFixed(1) : '0.0'
+  const repartition = NOTES.map((n) => {
+    const count = listeAvis.filter((a) => a.note === n).length
+    return {
+      note: n,
+      count,
+      pct: totalAvis > 0 ? Math.round((count / totalAvis) * 100) : 0,
+    }
+  })
+
+  const avisFiltres = listeAvis.filter((a) => {
     if (filterNote && a.note !== filterNote) return false
     if (filterPhototype !== 'Tous' && a.phototype !== filterPhototype) return false
     return true
@@ -165,41 +182,56 @@ export default function AvisClientsPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setSubmitted(true)
+    
+    // Simulation d'injection locale immédiate de l'avis en mode anonymisé / non vérifié au départ
+    const nouvelAvis: Avis = {
+      id: listeAvis.length + 1,
+      nom: formData.nom,
+      ville: formData.ville,
+      note: formData.note,
+      produit: formData.produit,
+      date: "Aujourd'hui",
+      texte: formData.texte,
+      verifie: false,
+      phototype: formData.phototype
+    }
+
     setTimeout(() => {
+      setListeAvis([nouvelAvis, ...listeAvis])
       setShowForm(false)
       setSubmitted(false)
       setFormData({ nom: '', ville: '', produit: '', note: 5, texte: '', phototype: 'III' })
-    }, 3000)
+    }, 2000)
   }
 
   return (
-    <div style={{ fontFamily: 'var(--font-sans)', background: 'var(--cream)' }}>
+    <div style={{ fontFamily: 'var(--font-sans)', background: 'var(--cream)', minHeight: '100vh', color: 'var(--dark)' }}>
 
       {/* Hero */}
-      <div style={{ background: 'var(--dark)', padding: '72px 60px', textAlign: 'center' }}>
+      <div style={{ background: 'var(--dark)', padding: '60px 24px', textAlign: 'center' }}>
         <p style={{ fontSize: '10px', letterSpacing: '5px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '14px' }}>
           Témoignages
         </p>
-        <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 300, color: 'white', marginBottom: '16px' }}>
+        <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(28px, 5vw, 48px)', fontWeight: 300, color: 'white', marginBottom: '16px', letterSpacing: '-0.5px' }}>
           Avis de nos Clients
         </h1>
-        <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)', fontWeight: 300, maxWidth: '500px', margin: '0 auto', lineHeight: 1.8 }}>
-          Des milliers de clients nous font confiance. Découvrez leurs témoignages authentiques.
+        <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.6)', fontWeight: 300, maxWidth: '500px', margin: '0 auto', lineHeight: 1.7 }}>
+          Découvrez les retours d'expérience et analyses de nos utilisateurs sur l'efficacité de nos formules.
         </p>
       </div>
 
-      {/* Stats globales */}
-      <div style={{ background: 'var(--cream-deep)', borderBottom: '1px solid rgba(201,169,110,0.2)', padding: '48px 60px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr 200px', gap: '60px', alignItems: 'center', maxWidth: '900px', margin: '0 auto' }}>
+      {/* Stats globales - Grid Responsiveness optimisé */}
+      <div style={{ background: 'var(--cream-deep)', borderBottom: '1px solid rgba(201,169,110,0.2)', padding: '40px 24px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '40px', alignItems: 'center', maxWidth: '1100px', margin: '0 auto' }}>
 
           {/* Note moyenne */}
           <div style={{ textAlign: 'center' }}>
-            <p style={{ fontFamily: 'var(--font-serif)', fontSize: '72px', fontWeight: 300, color: 'var(--dark)', lineHeight: 1 }}>
+            <p style={{ fontFamily: 'var(--font-serif)', fontSize: '64px', fontWeight: 300, color: 'var(--dark)', lineHeight: 1, margin: 0 }}>
               {moyenneNote}
             </p>
-            <div style={{ display: 'flex', gap: '4px', justifyContent: 'center', margin: '8px 0' }}>
+            <div style={{ display: 'flex', gap: '4px', justifyContent: 'center', margin: '12px 0' }}>
               {[...Array(5)].map((_, i) => (
-                <svg key={i} width="18" height="18" viewBox="0 0 10 10">
+                <svg key={i} width="16" height="16" viewBox="0 0 10 10">
                   <polygon
                     points="5,0 6.1,3.5 9.8,3.5 6.8,5.7 7.9,9.1 5,7 2.1,9.1 3.2,5.7 0.2,3.5 3.9,3.5"
                     fill={i < Math.round(parseFloat(moyenneNote)) ? 'var(--gold)' : 'rgba(201,169,110,0.25)'}
@@ -207,50 +239,48 @@ export default function AvisClientsPage() {
                 </svg>
               ))}
             </div>
-            <p style={{ fontSize: '12px', color: 'var(--text-muted)', letterSpacing: '1px' }}>
-              {totalAvis} avis vérifiés
+            <p style={{ fontSize: '12px', color: 'var(--text-muted)', letterSpacing: '0.5px', margin: 0 }}>
+              {totalAvis} avis au total
             </p>
           </div>
 
-          {/* Répartition */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          {/* Répartition Graphique */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {repartition.map((r) => (
               <div key={r.note} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <span style={{ fontSize: '12px', color: 'var(--text-muted)', width: '20px', textAlign: 'right', flexShrink: 0 }}>
+                <span style={{ fontSize: '11px', color: 'var(--text-muted)', width: '14px', textAlign: 'right' }}>
                   {r.note}
                 </span>
-                <svg width="12" height="12" viewBox="0 0 10 10" style={{ flexShrink: 0 }}>
-                  <polygon points="5,0 6.1,3.5 9.8,3.5 6.8,5.7 7.9,9.1 5,7 2.1,9.1 3.2,5.7 0.2,3.5 3.9,3.5" fill="var(--gold)" />
-                </svg>
-                <div style={{ flex: 1, height: '8px', background: 'rgba(201,169,110,0.15)', borderRadius: '4px', overflow: 'hidden' }}>
-                  <div style={{ height: '100%', width: `${r.pct}%`, background: 'var(--gold)', borderRadius: '4px', transition: 'width 0.6s ease' }} />
+                <div style={{ flex: 1, height: '6px', background: 'rgba(201,169,110,0.15)', overflow: 'hidden' }}>
+                  <div style={{ height: '100%', width: `${r.pct}%`, background: 'var(--dark)', transition: 'width 0.8s cubic-bezier(0.4, 0, 0.2, 1)' }} />
                 </div>
-                <span style={{ fontSize: '11px', color: 'var(--text-muted)', width: '36px', flexShrink: 0 }}>
+                <span style={{ fontSize: '11px', color: 'var(--text-muted)', width: '32px', textAlign: 'right' }}>
                   {r.pct}%
                 </span>
               </div>
             ))}
           </div>
 
-          {/* CTA laisser un avis */}
+          {/* CTA Brutaliste */}
           <div style={{ textAlign: 'center' }}>
-            <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '16px', fontWeight: 300, lineHeight: 1.6 }}>
-              Vous avez essayé nos produits ?
+            <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '16px', fontWeight: 300 }}>
+              Partagez votre propre protocole.
             </p>
             <button
               onClick={() => setShowForm(true)}
               style={{
-                padding: '14px 24px',
+                padding: '14px 28px',
                 background: 'var(--dark)',
-                color: 'var(--gold)',
-                border: 'none',
-                fontSize: '10px',
+                color: 'white',
+                border: '1px solid var(--dark)',
+                fontSize: '11px',
                 letterSpacing: '2px',
                 textTransform: 'uppercase',
                 cursor: 'pointer',
                 fontFamily: 'var(--font-sans)',
-                fontWeight: 500,
+                fontWeight: 600,
                 width: '100%',
+                transition: 'all 0.2s'
               }}
             >
               Laisser un avis
@@ -260,210 +290,205 @@ export default function AvisClientsPage() {
         </div>
       </div>
 
-      {/* Filtres */}
-      <div style={{ padding: '24px 60px', background: 'white', borderBottom: '1px solid rgba(201,169,110,0.15)', display: 'flex', gap: '32px', alignItems: 'center', flexWrap: 'wrap' }}>
-
-        {/* Filtre par note */}
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <span style={{ fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-muted)', marginRight: '4px' }}>Note :</span>
-          <button
-            onClick={() => setFilterNote(null)}
-            style={{
-              padding: '6px 14px',
-              border: '1px solid',
-              borderColor: filterNote === null ? 'var(--gold)' : 'rgba(201,169,110,0.3)',
-              background: filterNote === null ? 'var(--dark)' : 'transparent',
-              color: filterNote === null ? 'var(--gold)' : 'var(--text-muted)',
-              fontSize: '10px',
-              letterSpacing: '1px',
-              cursor: 'pointer',
-              fontFamily: 'var(--font-sans)',
-            }}
-          >
-            Toutes
-          </button>
-          {NOTES.map((n) => (
+      {/* Filtres Combinés Multi-axes */}
+      <div style={{ padding: '24px', background: 'white', borderBottom: '1px solid rgba(201,169,110,0.15)', display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '1100px', margin: '0 auto' }}>
+        
+        {/* Ligne 1 : Filtres Notes */}
+        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <span style={{ fontSize: '10px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--text-muted)', width: '90px' }}>Notes :</span>
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
             <button
-              key={n}
-              onClick={() => setFilterNote(filterNote === n ? null : n)}
+              onClick={() => setFilterNote(null)}
               style={{
-                padding: '6px 12px',
+                padding: '6px 14px',
                 border: '1px solid',
-                borderColor: filterNote === n ? 'var(--gold)' : 'rgba(201,169,110,0.3)',
-                background: filterNote === n ? 'rgba(201,169,110,0.15)' : 'transparent',
-                color: filterNote === n ? 'var(--gold-dark)' : 'var(--text-muted)',
+                borderColor: filterNote === null ? 'var(--dark)' : 'rgba(0,0,0,0.1)',
+                background: filterNote === null ? 'var(--dark)' : 'transparent',
+                color: filterNote === null ? 'white' : 'var(--text-muted)',
                 fontSize: '11px',
                 cursor: 'pointer',
-                fontFamily: 'var(--font-sans)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
               }}
             >
-              {n} ★
+              Toutes
             </button>
-          ))}
+            {NOTES.map((n) => (
+              <button
+                key={n}
+                onClick={() => setFilterNote(filterNote === n ? null : n)}
+                style={{
+                  padding: '6px 12px',
+                  border: '1px solid',
+                  borderColor: filterNote === n ? 'var(--gold)' : 'rgba(0,0,0,0.1)',
+                  background: filterNote === n ? 'rgba(201,169,110,0.1)' : 'transparent',
+                  color: 'var(--dark)',
+                  fontSize: '11px',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                }}
+              >
+                {n} ★
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Filtre par phototype */}
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <span style={{ fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-muted)', marginRight: '4px' }}>Phototype :</span>
-          {PHOTOTYPES.map((pt) => (
-            <button
-              key={pt}
-              onClick={() => setFilterPhototype(pt)}
-              style={{
-                padding: '6px 12px',
-                border: '1px solid',
-                borderColor: filterPhototype === pt ? 'var(--gold)' : 'rgba(201,169,110,0.3)',
-                background: filterPhototype === pt ? 'var(--dark)' : 'transparent',
-                color: filterPhototype === pt ? 'var(--gold)' : 'var(--text-muted)',
-                fontSize: '10px',
-                letterSpacing: '1px',
-                cursor: 'pointer',
-                fontFamily: 'var(--font-sans)',
-              }}
-            >
-              {pt}
-            </button>
-          ))}
+        {/* Ligne 2 : Filtres Phototypes */}
+        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <span style={{ fontSize: '10px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--text-muted)', width: '90px' }}>Phototypes :</span>
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+            {PHOTOTYPES.map((pt) => (
+              <button
+                key={pt}
+                onClick={() => setFilterPhototype(pt)}
+                style={{
+                  padding: '6px 14px',
+                  border: '1px solid',
+                  borderColor: filterPhototype === pt ? 'var(--dark)' : 'rgba(0,0,0,0.1)',
+                  background: filterPhototype === pt ? 'var(--dark)' : 'transparent',
+                  color: filterPhototype === pt ? 'white' : 'var(--text-muted)',
+                  fontSize: '11px',
+                  cursor: 'pointer',
+                }}
+              >
+                {pt === 'Tous' ? 'Tous les types' : `Type ${pt}`}
+              </button>
+            ))}
+          </div>
+          
+          <span style={{ fontSize: '11px', color: 'var(--text-muted)', marginLeft: 'auto' }}>
+            {avisFiltres.length} résultat(s)
+          </span>
         </div>
-
-        {/* Résultat filtre */}
-        <span style={{ fontSize: '11px', color: 'var(--text-muted)', marginLeft: 'auto' }}>
-          {avisFiltres.length} avis
-        </span>
       </div>
 
-      {/* Grille des avis */}
-      <div style={{ padding: '48px 60px' }}>
+      {/* Grille Principale Brutaliste CSS Grid Adaptive */}
+      <div style={{ padding: '40px 24px', maxWidth: '1100px', margin: '0 auto' }}>
         {avisFiltres.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '60px 0' }}>
-            <p style={{ fontFamily: 'var(--font-serif)', fontSize: '24px', color: 'var(--text-muted)' }}>
-              Aucun avis pour ce filtre
+          <div style={{ textAlign: 'center', padding: '80px 0', border: '1px dashed rgba(0,0,0,0.15)' }}>
+            <p style={{ fontFamily: 'var(--font-serif)', fontSize: '20px', color: 'var(--text-muted)', fontWeight: 300 }}>
+              Aucun retour ne correspond à cette sélection.
             </p>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
             {avisFiltres.map((a) => (
               <div
                 key={a.id}
                 style={{
                   background: 'white',
-                  border: '1px solid rgba(201,169,110,0.15)',
+                  border: '1px solid rgba(0, 0, 0, 0.08)',
                   padding: '28px',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '16px',
-                  transition: 'box-shadow 0.2s',
+                  gap: '20px',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.01)'
                 }}
               >
-                {/* Header */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                {/* Entête Carte */}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
                   <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                    {/* Avatar */}
                     <div style={{
-                      width: '44px',
-                      height: '44px',
+                      width: '40px',
+                      height: '40px',
                       borderRadius: '50%',
-                      background: `linear-gradient(135deg, var(--gold), var(--brown))`,
+                      background: 'var(--dark)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       fontFamily: 'var(--font-serif)',
-                      fontSize: '18px',
+                      fontSize: '16px',
                       color: 'white',
-                      fontWeight: 500,
                       flexShrink: 0,
                     }}>
                       {a.nom.charAt(0)}
                     </div>
                     <div>
-                      <p style={{ fontSize: '14px', fontWeight: 500, color: 'var(--dark)', marginBottom: '2px' }}>
+                      <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--dark)', margin: 0 }}>
                         {a.nom}
                       </p>
-                      <p style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 300 }}>
+                      <p style={{ fontSize: '11px', color: 'var(--text-muted)', margin: 0, fontWeight: 300 }}>
                         {a.ville}
                       </p>
                     </div>
                   </div>
 
-                  {/* Phototype badge */}
-                  <div style={{
-                    padding: '4px 10px',
-                    background: 'rgba(201,169,110,0.1)',
-                    border: '1px solid rgba(201,169,110,0.25)',
+                  <span style={{
+                    padding: '3px 8px',
+                    background: 'rgba(0,0,0,0.04)',
                     fontSize: '9px',
-                    letterSpacing: '1px',
+                    letterSpacing: '0.5px',
                     textTransform: 'uppercase',
-                    color: 'var(--gold-dark)',
-                    flexShrink: 0,
+                    color: 'var(--dark)',
+                    fontWeight: 500
                   }}>
                     Phototype {a.phototype}
-                  </div>
+                  </span>
                 </div>
 
-                {/* Étoiles + date */}
+                {/* Étoiles & Date */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', gap: '3px' }}>
                     {[...Array(5)].map((_, i) => (
-                      <svg key={i} width="14" height="14" viewBox="0 0 10 10">
+                      <svg key={i} width="12" height="12" viewBox="0 0 10 10">
                         <polygon
                           points="5,0 6.1,3.5 9.8,3.5 6.8,5.7 7.9,9.1 5,7 2.1,9.1 3.2,5.7 0.2,3.5 3.9,3.5"
-                          fill={i < a.note ? 'var(--gold)' : 'rgba(201,169,110,0.25)'}
+                          fill={i < a.note ? 'var(--gold)' : 'rgba(201,169,110,0.2)'}
                         />
                       </svg>
                     ))}
                   </div>
-                  <span style={{ fontSize: '10px', color: 'var(--text-muted)', letterSpacing: '0.5px' }}>
+                  <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                     {a.date}
                   </span>
                 </div>
 
-                {/* Produit */}
+                {/* Ligne contextuelle Produit */}
                 <div style={{
-                  padding: '8px 12px',
+                  padding: '10px 14px',
                   background: 'var(--cream-deep)',
-                  borderLeft: '2px solid var(--gold)',
-                  fontSize: '11px',
-                  color: 'var(--text-muted)',
-                  fontStyle: 'italic',
+                  borderLeft: '2px solid var(--dark)',
+                  fontSize: '12px',
+                  color: 'var(--dark)',
+                  fontWeight: 400
                 }}>
                   {a.produit}
                 </div>
 
-                {/* Texte avis */}
+                {/* Texte Témoignage */}
                 <p style={{
-                  fontSize: '13px',
-                  color: 'var(--text)',
-                  lineHeight: 1.75,
+                  fontSize: '13.5px',
+                  color: 'rgba(0,0,0,0.8)',
+                  lineHeight: 1.7,
                   fontWeight: 300,
+                  margin: 0,
                   flex: 1,
                 }}>
                   "{a.texte}"
                 </p>
 
-                {/* Badge vérifié */}
-                {a.verifie && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', paddingTop: '8px', borderTop: '1px solid rgba(201,169,110,0.1)' }}>
-                    <span style={{ color: '#2E7D32', fontSize: '12px' }}>✓</span>
-                    <span style={{ fontSize: '10px', color: '#2E7D32', letterSpacing: '1px', textTransform: 'uppercase' }}>
-                      Achat vérifié
-                    </span>
-                  </div>
-                )}
+                {/* Statut Vérification */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', paddingTop: '12px', borderTop: '1px solid rgba(0,0,0,0.05)' }}>
+                  <span style={{ color: a.verifie ? '#2E7D32' : 'var(--text-muted)', fontSize: '12px' }}>
+                    {a.verifie ? '✓' : '•'}
+                  </span>
+                  <span style={{ fontSize: '10px', color: a.verifie ? '#2E7D32' : 'var(--text-muted)', letterSpacing: '0.5px', textTransform: 'uppercase', fontWeight: 500 }}>
+                    {a.verifie ? 'Achat vérifié' : 'Dépôt communautaire'}
+                  </span>
+                </div>
               </div>
             ))}
           </div>
         )}
       </div>
 
-      {/* Modal formulaire avis */}
+      {/* Modal Overlay + Conteneur Formulaire */}
       {showForm && (
         <>
           <div
             onClick={() => setShowForm(false)}
-            style={{ position: 'fixed', inset: 0, background: 'rgba(26,22,20,0.6)', zIndex: 1000, backdropFilter: 'blur(4px)' }}
+            style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1000, backdropFilter: 'blur(4px)' }}
           />
           <div style={{
             position: 'fixed',
@@ -472,193 +497,179 @@ export default function AvisClientsPage() {
             transform: 'translate(-50%, -50%)',
             background: 'var(--cream)',
             zIndex: 1001,
-            width: '100%',
-            maxWidth: '560px',
-            maxHeight: '90vh',
+            width: '90%',
+            maxWidth: '540px',
+            maxHeight: '85vh',
             overflowY: 'auto',
-            padding: '40px',
+            padding: '32px',
+            border: '1px solid var(--dark)'
           }}>
 
-            {/* Header modal */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '28px' }}>
+            {/* Header Modal */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px' }}>
               <div>
-                <p style={{ fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '6px' }}>
-                  Votre avis
+                <p style={{ fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '4px', margin: 0 }}>
+                  Formulaire
                 </p>
-                <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '26px', fontWeight: 300, color: 'var(--dark)' }}>
+                <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '24px', fontWeight: 300, color: 'var(--dark)', margin: 0 }}>
                   Laisser un avis
                 </h2>
               </div>
               <button
                 onClick={() => setShowForm(false)}
-                style={{ background: 'none', border: '1px solid rgba(201,169,110,0.3)', width: '36px', height: '36px', cursor: 'pointer', fontSize: '18px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                style={{ background: 'none', border: 'none', fontSize: '24px', color: 'var(--dark)', cursor: 'pointer', padding: 0 }}
               >
                 ×
               </button>
             </div>
 
             {submitted ? (
-              <div style={{ textAlign: 'center', padding: '40px 20px' }}>
-                <p style={{ fontSize: '40px', marginBottom: '16px' }}>⭐</p>
-                <p style={{ fontFamily: 'var(--font-serif)', fontSize: '22px', color: 'var(--dark)', marginBottom: '8px' }}>
-                  Merci pour votre avis !
+              <div style={{ textAlign: 'center', padding: '30px 0' }}>
+                <p style={{ fontFamily: 'var(--font-serif)', fontSize: '20px', color: 'var(--dark)', marginBottom: '8px' }}>
+                  Avis enregistré avec succès
                 </p>
-                <p style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 300 }}>
-                  Votre témoignage sera publié après vérification.
+                <p style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 300, margin: 0 }}>
+                  Mise à jour de l'index des avis en cours...
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
-                {/* Nom + Ville */}
+                {/* Ligne Nom / Ville */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>
+                    <label style={{ display: 'block', fontSize: '10px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '6px' }}>
                       Prénom *
                     </label>
                     <input
                       required
+                      type="text"
                       value={formData.nom}
                       onChange={(e) => setFormData({ ...formData, nom: e.target.value })}
-                      placeholder="Votre prénom"
-                      style={{ width: '100%', padding: '12px 14px', border: '1px solid rgba(201,169,110,0.3)', background: 'white', fontSize: '13px', fontFamily: 'var(--font-sans)', color: 'var(--dark)', outline: 'none' }}
+                      style={{ width: '100%', padding: '12px', border: '1px solid rgba(0,0,0,0.15)', background: 'white', fontSize: '13px', outline: 'none' }}
                     />
                   </div>
                   <div>
-                    <label style={{ display: 'block', fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>
-                      Ville *
+                    <label style={{ display: 'block', fontSize: '10px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '6px' }}>
+                      Ville, Pays *
                     </label>
                     <input
                       required
+                      type="text"
                       value={formData.ville}
                       onChange={(e) => setFormData({ ...formData, ville: e.target.value })}
-                      placeholder="Ville, Pays"
-                      style={{ width: '100%', padding: '12px 14px', border: '1px solid rgba(201,169,110,0.3)', background: 'white', fontSize: '13px', fontFamily: 'var(--font-sans)', color: 'var(--dark)', outline: 'none' }}
+                      placeholder="Ex: Cotonou, Bénin"
+                      style={{ width: '100%', padding: '12px', border: '1px solid rgba(0,0,0,0.15)', background: 'white', fontSize: '13px', outline: 'none' }}
                     />
                   </div>
                 </div>
 
-                {/* Produit */}
+                {/* Sélection Produit */}
                 <div>
-                  <label style={{ display: 'block', fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>
-                    Produit testé *
+                  <label style={{ display: 'block', fontSize: '10px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '6px' }}>
+                    Produit concerné *
                   </label>
                   <input
                     required
+                    type="text"
                     value={formData.produit}
                     onChange={(e) => setFormData({ ...formData, produit: e.target.value })}
-                    placeholder="Nom du produit"
-                    style={{ width: '100%', padding: '12px 14px', border: '1px solid rgba(201,169,110,0.3)', background: 'white', fontSize: '13px', fontFamily: 'var(--font-sans)', color: 'var(--dark)', outline: 'none' }}
+                    style={{ width: '100%', padding: '12px', border: '1px solid rgba(0,0,0,0.15)', background: 'white', fontSize: '13px', outline: 'none' }}
                   />
                 </div>
 
-                {/* Note */}
+                {/* Évaluation Note Étoiles */}
                 <div>
-                  <label style={{ display: 'block', fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '10px' }}>
-                    Votre note *
+                  <label style={{ display: 'block', fontSize: '10px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>
+                    Note globale *
                   </label>
-                  <div style={{ display: 'flex', gap: '8px' }}>
+                  <div style={{ display: 'flex', gap: '6px' }}>
                     {[1, 2, 3, 4, 5].map((n) => (
                       <button
                         key={n}
                         type="button"
                         onClick={() => setFormData({ ...formData, note: n })}
                         style={{
-                          width: '44px',
-                          height: '44px',
-                          border: '1px solid',
-                          borderColor: formData.note >= n ? 'var(--gold)' : 'rgba(201,169,110,0.3)',
-                          background: formData.note >= n ? 'rgba(201,169,110,0.15)' : 'transparent',
+                          background: 'transparent',
+                          border: 'none',
                           cursor: 'pointer',
-                          fontSize: '18px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          transition: 'all 0.15s',
+                          padding: '4px',
                         }}
                       >
-                        <svg width="16" height="16" viewBox="0 0 10 10">
+                        <svg width="20" height="20" viewBox="0 0 10 10">
                           <polygon
                             points="5,0 6.1,3.5 9.8,3.5 6.8,5.7 7.9,9.1 5,7 2.1,9.1 3.2,5.7 0.2,3.5 3.9,3.5"
-                            fill={formData.note >= n ? 'var(--gold)' : 'rgba(201,169,110,0.3)'}
+                            fill={formData.note >= n ? 'var(--gold)' : 'rgba(0,0,0,0.15)'}
                           />
                         </svg>
                       </button>
                     ))}
-                    <span style={{ fontSize: '13px', color: 'var(--text-muted)', alignSelf: 'center', marginLeft: '8px' }}>
-                      {['', 'Mauvais', 'Passable', 'Bien', 'Très bien', 'Excellent'][formData.note]}
+                  </div>
+                </div>
+
+                {/* Grille de sélection interactive de Phototypes */}
+                <div>
+                  <label style={{ display: 'block', fontSize: '10px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>
+                    Sélection de votre phototype (Échelle de Fitzpatrick)
+                  </label>
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                    {['I', 'II', 'III', 'IV', 'V', 'VI'].map((pt, idx) => (
+                      <button
+                        key={pt}
+                        type="button"
+                        onClick={() => setFormData({ ...formData, phototype: pt })}
+                        style={{
+                          width: '32px',
+                          height: '32px',
+                          borderRadius: '50%',
+                          background: PHOTOTYPE_COLORS[idx],
+                          border: formData.phototype === pt ? '2px solid var(--dark)' : '1px solid rgba(0,0,0,0.2)',
+                          cursor: 'pointer',
+                          transform: formData.phototype === pt ? 'scale(1.15)' : 'scale(1)',
+                          transition: 'transform 0.1s ease'
+                        }}
+                        title={`Phototype ${pt}`}
+                      />
+                    ))}
+                    <span style={{ fontSize: '12px', color: 'var(--dark)', alignSelf: 'center', marginLeft: '6px', fontWeight: 500 }}>
+                      Type {formData.phototype}
                     </span>
                   </div>
                 </div>
 
-                {/* Phototype */}
+                {/* Bloc de texte */}
                 <div>
-                  <label style={{ display: 'block', fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '10px' }}>
-                    Votre phototype
-                  </label>
-                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                    {['I', 'II', 'III', 'IV', 'V', 'VI'].map((pt, idx) => {
-                      const colors = ['#F5DEB3', '#E8C99A', '#D2A679', '#C08050', '#8B5E3C', '#5C3317']
-                      return (
-                        <button
-                          key={pt}
-                          type="button"
-                          onClick={() => setFormData({ ...formData, phototype: pt })}
-                          style={{
-                            width: '36px',
-                            height: '36px',
-                            borderRadius: '50%',
-                            background: colors[idx],
-                            border: formData.phototype === pt ? '2px solid var(--gold)' : '2px solid transparent',
-                            cursor: 'pointer',
-                            boxShadow: formData.phototype === pt ? '0 0 0 2px var(--cream), 0 0 0 4px var(--gold)' : 'none',
-                            transition: 'all 0.15s',
-                          }}
-                          title={`Phototype ${pt}`}
-                        />
-                      )
-                    })}
-                  </div>
-                </div>
-
-                {/* Texte */}
-                <div>
-                  <label style={{ display: 'block', fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>
-                    Votre avis *
+                  <label style={{ display: 'block', fontSize: '10px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '6px' }}>
+                    Observations & analyse *
                   </label>
                   <textarea
                     required
+                    rows={4}
                     value={formData.texte}
                     onChange={(e) => setFormData({ ...formData, texte: e.target.value })}
-                    rows={4}
-                    placeholder="Partagez votre expérience avec ce produit..."
-                    style={{ width: '100%', padding: '12px 14px', border: '1px solid rgba(201,169,110,0.3)', background: 'white', fontSize: '13px', fontFamily: 'var(--font-sans)', color: 'var(--dark)', outline: 'none', resize: 'vertical' }}
+                    placeholder="Décrivez les effets constatés, la texture et votre rythme d'application..."
+                    style={{ width: '100%', padding: '12px', border: '1px solid rgba(0,0,0,0.15)', background: 'white', fontSize: '13px', outline: 'none', resize: 'vertical', fontFamily: 'var(--font-sans)' }}
                   />
                 </div>
 
-                {/* Submit */}
+                {/* Validation */}
                 <button
                   type="submit"
                   style={{
-                    padding: '16px',
+                    padding: '14px',
                     background: 'var(--dark)',
-                    color: 'var(--gold)',
+                    color: 'white',
                     border: 'none',
                     fontSize: '11px',
-                    letterSpacing: '3px',
+                    letterSpacing: '2px',
                     textTransform: 'uppercase',
                     cursor: 'pointer',
-                    fontFamily: 'var(--font-sans)',
-                    fontWeight: 500,
+                    fontWeight: 600,
                     marginTop: '8px',
                   }}
                 >
-                  Publier mon avis →
+                  Soumettre le rapport →
                 </button>
-
-                <p style={{ fontSize: '10px', color: 'var(--text-muted)', textAlign: 'center', lineHeight: 1.6 }}>
-                  Votre avis sera publié après vérification par notre équipe.
-                </p>
               </form>
             )}
           </div>

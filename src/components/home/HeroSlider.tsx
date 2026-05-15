@@ -56,14 +56,8 @@ export default function HeroSlider() {
 
   return (
     <section
-      style={{
-        position: 'relative',
-        height: 'calc(100vh - 122px)',
-        minHeight: '580px',
-        overflow: 'hidden',
-        display: 'flex',
-        alignItems: 'center',
-      }}
+      className="relative min-h-[580px] h-[calc(100vh-122px)] md:h-[calc(100vh-122px)] flex items-center"
+      style={{ overflow: 'hidden' }}
     >
       {/* Slides images en fond */}
       {slides.map((s, i) => (
@@ -76,7 +70,6 @@ export default function HeroSlider() {
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             backgroundColor: 'transparent',
-            // fallback gradient si image absente
             background: `url(${s.image}) center/cover no-repeat, ${s.bg}`,
             opacity: current === i ? 1 : 0,
             transform: current === i ? 'scale(1)' : 'scale(1.04)',
@@ -86,24 +79,18 @@ export default function HeroSlider() {
         />
       ))}
 
-      {/* Overlay sombre pour lisibilité du texte */}
+      {/* Overlay sombre progressif s'adaptant à l'écran */}
       <div
+        className="absolute inset-0 z-[1]"
         style={{
-          position: 'absolute',
-          inset: 0,
-          background:
-            'linear-gradient(90deg, rgba(20,14,8,0.78) 0%, rgba(20,14,8,0.4) 55%, rgba(20,14,8,0.1) 100%)',
-          zIndex: 1,
+          background: 'linear-gradient(to bottom, rgba(20,14,8,0.85) 0%, rgba(20,14,8,0.6) 60%, rgba(20,14,8,0.8) 100%), linear-gradient(90deg, rgba(20,14,8,0.7) 0%, rgba(20,14,8,0.3) 100%)',
         }}
       />
 
       {/* Contenu texte */}
       <div
+        className="relative z-[2] w-full max-w-[640px] px-6 sm:px-12 md:px-20"
         style={{
-          position: 'relative',
-          zIndex: 2,
-          padding: '0 80px',
-          maxWidth: '640px',
           opacity: animating ? 0 : 1,
           transform: animating ? 'translateY(16px)' : 'translateY(0)',
           transition: 'opacity 0.4s ease, transform 0.4s ease',
@@ -115,7 +102,7 @@ export default function HeroSlider() {
             letterSpacing: '5px',
             textTransform: 'uppercase',
             color: 'var(--gold)',
-            marginBottom: '20px',
+            marginBottom: '16px',
             fontFamily: 'var(--font-sans)',
             fontWeight: 400,
           }}
@@ -126,11 +113,11 @@ export default function HeroSlider() {
         <h1
           style={{
             fontFamily: 'var(--font-serif)',
-            fontSize: 'clamp(38px, 5.5vw, 68px)',
+            fontSize: 'clamp(32px, 5.5vw, 68px)',
             fontWeight: 300,
             color: 'white',
-            lineHeight: 1.1,
-            marginBottom: '24px',
+            lineHeight: 1.15,
+            marginBottom: '20px',
           }}
         >
           {slides[current].title}
@@ -143,9 +130,9 @@ export default function HeroSlider() {
         <p
           style={{
             fontSize: '14px',
-            lineHeight: 1.85,
-            color: 'rgba(255,255,255,0.72)',
-            marginBottom: '36px',
+            lineHeight: 1.75,
+            color: 'rgba(255,255,255,0.75)',
+            marginBottom: '32px',
             fontFamily: 'var(--font-sans)',
             fontWeight: 300,
             letterSpacing: '0.3px',
@@ -162,7 +149,7 @@ export default function HeroSlider() {
             gap: '12px',
             background: 'var(--gold)',
             color: 'var(--dark)',
-            padding: '16px 36px',
+            padding: '14px 32px',
             fontSize: '10px',
             letterSpacing: '3px',
             textTransform: 'uppercase',
@@ -176,16 +163,9 @@ export default function HeroSlider() {
         </Link>
       </div>
 
-      {/* Miniatures des slides */}
+      {/* Miniatures des slides — Uniquement visibles à partir des tablettes (PC/Tablettes) */}
       <div
-        style={{
-          position: 'absolute',
-          bottom: '40px',
-          right: '60px',
-          display: 'flex',
-          gap: '12px',
-          zIndex: 3,
-        }}
+        className="hidden md:flex absolute bottom-10 right-[60px] gap-3 z-[3]"
       >
         {slides.map((s, i) => (
           <button
@@ -207,48 +187,40 @@ export default function HeroSlider() {
         ))}
       </div>
 
-      {/* Dots navigation */}
+      {/* Barre de navigation simplifiée pour mobile / Design original PC */}
       <div
-        style={{
-          position: 'absolute',
-          bottom: '40px',
-          left: '80px',
-          display: 'flex',
-          gap: '10px',
-          zIndex: 3,
-        }}
+        className="absolute bottom-8 left-6 sm:left-12 md:left-20 flex items-center gap-6 z-[3]"
       >
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => goTo(i)}
-            style={{
-              width: i === current ? '48px' : '24px',
-              height: '2px',
-              background: i === current ? 'var(--gold)' : 'rgba(255,255,255,0.3)',
-              border: 'none',
-              cursor: 'pointer',
-              padding: 0,
-              transition: 'all 0.4s ease',
-            }}
-          />
-        ))}
-      </div>
+        {/* Ligne d'indicateurs (Dots) */}
+        <div className="flex gap-2.5">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => goTo(i)}
+              style={{
+                width: i === current ? '40px' : '20px',
+                height: '2px',
+                background: i === current ? 'var(--gold)' : 'rgba(255,255,255,0.3)',
+                border: 'none',
+                cursor: 'pointer',
+                padding: 0,
+                transition: 'all 0.4s ease',
+              }}
+            />
+          ))}
+        </div>
 
-      {/* Numéro slide */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '56px',
-          left: '196px',
-          fontFamily: 'var(--font-serif)',
-          fontSize: '13px',
-          color: 'rgba(255,255,255,0.35)',
-          letterSpacing: '2px',
-          zIndex: 3,
-        }}
-      >
-        {String(current + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+        {/* Numéro de slide */}
+        <div
+          style={{
+            fontFamily: 'var(--font-serif)',
+            fontSize: '12px',
+            color: 'rgba(255,255,255,0.4)',
+            letterSpacing: '2px',
+          }}
+        >
+          {String(current + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+        </div>
       </div>
     </section>
   )

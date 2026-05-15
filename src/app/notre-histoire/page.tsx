@@ -1,12 +1,14 @@
+'use client'
+
 export default function NotreHistoirePage() {
   return (
     <div style={{ fontFamily: 'var(--font-sans)', background: 'var(--cream)' }}>
 
       {/* Hero */}
       <div
+        className="px-6 py-20 md:py-28"
         style={{
           background: 'linear-gradient(135deg, #2E1F0E 0%, #5C3D1E 40%, #8B6914 80%, #C9A96E 100%)',
-          padding: '100px 60px',
           textAlign: 'center',
           position: 'relative',
           overflow: 'hidden',
@@ -17,10 +19,10 @@ export default function NotreHistoirePage() {
           <p style={{ fontSize: '10px', letterSpacing: '6px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '20px' }}>
             Qui sommes-nous
           </p>
-          <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(36px, 6vw, 72px)', fontWeight: 300, color: 'white', lineHeight: 1.1, marginBottom: '24px' }}>
+          <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(36px, 6vw, 72px)', fontWeight: 300, color: 'white', lineHeight: 1.1, marginBottom: '24px', marginTop: 0 }}>
             Notre Histoire
           </h1>
-          <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.65)', fontWeight: 300, maxWidth: '560px', margin: '0 auto', lineHeight: 1.8 }}>
+          <p className="text-sm md:text-base" style={{ color: 'rgba(255,255,255,0.65)', fontWeight: 300, maxWidth: '560px', margin: '0 auto', lineHeight: 1.8 }}>
             Née d'une passion pour la beauté authentique et d'une conviction profonde :
             chaque carnation mérite des soins pensés pour elle.
           </p>
@@ -28,25 +30,25 @@ export default function NotreHistoirePage() {
       </div>
 
       {/* Section 1 — L'origine */}
-      <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: '500px' }}>
+      <section className="grid grid-cols-1 md:grid-cols-2 min-h-[500px]">
         <div
+          className="py-16 px-6 sm:p-12 md:p-16"
           style={{
             background: 'linear-gradient(135deg, #3D2C1E, #6B4F3A)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '60px',
             perspective: '800px',
           }}
         >
           {/* Visuel décoratif */}
           <div style={{ position: 'relative', width: '200px', height: '200px' }}>
             {[
-              { size: 60, color: '#F5EED8', top: '10%', left: '20%', delay: '0s' },
-              { size: 80, color: '#C9A96E', top: '30%', left: '50%', delay: '0.3s' },
-              { size: 50, color: '#D4A0C8', top: '60%', left: '10%', delay: '0.6s' },
-              { size: 70, color: '#A0C4A0', top: '50%', left: '60%', delay: '0.9s' },
-              { size: 45, color: '#B8D0E8', top: '15%', left: '65%', delay: '1.2s' },
+              { size: 60, color: '#F5EED8', top: '10%', left: '20%' },
+              { size: 80, color: '#C9A96E', top: '30%', left: '50%' },
+              { size: 50, color: '#D4A0C8', top: '60%', left: '10%' },
+              { size: 70, color: '#A0C4A0', top: '50%', left: '60%' },
+              { size: 45, color: '#B8D0E8', top: '15%', left: '65%' },
             ].map((c, i) => (
               <div
                 key={i}
@@ -65,21 +67,22 @@ export default function NotreHistoirePage() {
             ))}
           </div>
         </div>
-        <div style={{ padding: '80px 60px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '16px' }}>
+        
+        <div className="py-12 px-6 sm:p-12 md:p-16 lg:p-20" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+          <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '16px', marginTop: 0 }}>
             L'origine
           </p>
-          <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(24px, 3vw, 38px)', fontWeight: 300, color: 'var(--dark)', lineHeight: 1.2, marginBottom: '24px' }}>
+          <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(24px, 3vw, 38px)', fontWeight: 300, color: 'var(--dark)', lineHeight: 1.2, marginBottom: '24px', marginTop: 0 }}>
             Une vision née d'un constat simple
           </h2>
           <div style={{ width: '56px', height: '1px', background: 'var(--gold)', marginBottom: '28px' }} />
-          <p style={{ fontSize: '14px', lineHeight: 1.9, color: 'var(--text-muted)', fontWeight: 300, marginBottom: '16px' }}>
+          <p style={{ fontSize: '14px', lineHeight: 1.9, color: 'var(--text-muted)', fontWeight: 300, marginBottom: '16px', marginTop: 0 }}>
             BRILLANCE SKIN est née d'un constat : les soins cosmétiques disponibles sur le marché
             étaient pensés pour un seul type de peau. Les peaux noires, mates et métissées — majoritaires
             en Afrique et dans la diaspora — étaient reléguées au second plan.
           </p>
-          <p style={{ fontSize: '14px', lineHeight: 1.9, color: 'var(--text-muted)', fontWeight: 300 }}>
-            Notre fondatrice, passionnée de cosmétologie et elle-même confrontée à cette réalité,
+          <p style={{ fontSize: '14px', lineHeight: 1.9, color: 'var(--text-muted)', fontWeight: 300, margin: 0 }}>
+            Notre fondatrice, passionnée de cosmétologie et elle-même confrontée à cette reality,
             a décidé de créer une marque différente. Une marque qui place la diversité des carnations
             au cœur de chaque formule.
           </p>
@@ -87,29 +90,20 @@ export default function NotreHistoirePage() {
       </section>
 
       {/* Section 2 — La mission */}
-      <section
-        style={{
-          background: 'var(--dark)',
-          padding: '80px 60px',
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: '80px',
-          alignItems: 'center',
-        }}
-      >
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center py-16 px-6 sm:p-12 md:p-16" style={{ background: 'var(--dark)' }}>
         <div>
-          <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '16px' }}>
+          <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '16px', marginTop: 0 }}>
             Notre mission
           </p>
-          <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(24px, 3vw, 38px)', fontWeight: 300, color: 'white', lineHeight: 1.2, marginBottom: '24px' }}>
+          <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(24px, 3vw, 38px)', fontWeight: 300, color: 'white', lineHeight: 1.2, marginBottom: '24px', marginTop: 0 }}>
             Sublimer chaque nuance de peau
           </h2>
           <div style={{ width: '56px', height: '1px', background: 'var(--gold)', marginBottom: '28px' }} />
-          <p style={{ fontSize: '14px', lineHeight: 1.9, color: 'rgba(255,255,255,0.6)', fontWeight: 300, marginBottom: '16px' }}>
+          <p style={{ fontSize: '14px', lineHeight: 1.9, color: 'rgba(255,255,255,0.6)', fontWeight: 300, marginBottom: '16px', marginTop: 0 }}>
             Notre mission est simple : offrir à chaque femme et chaque homme, quel que soit son phototype,
             des soins d'exception formulés spécifiquement pour sa peau.
           </p>
-          <p style={{ fontSize: '14px', lineHeight: 1.9, color: 'rgba(255,255,255,0.6)', fontWeight: 300 }}>
+          <p style={{ fontSize: '14px', lineHeight: 1.9, color: 'rgba(255,255,255,0.6)', fontWeight: 300, margin: 0 }}>
             Des peaux très claires (phototype 1) aux peaux très foncées (phototype 6), chaque gamme
             BRILLANCE SKIN est conçue pour répondre aux besoins spécifiques de chaque carnation,
             avec des actifs sélectionnés pour leur efficacité et leur tolérance.
@@ -118,7 +112,7 @@ export default function NotreHistoirePage() {
 
         {/* Phototypes visuels */}
         <div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
+          <div className="grid grid-cols-3 gap-4 sm:gap-6">
             {[
               { color: '#F5DEB3', label: 'Phototype I' },
               { color: '#E8C99A', label: 'Phototype II' },
@@ -138,7 +132,7 @@ export default function NotreHistoirePage() {
                     marginBottom: '8px',
                   }}
                 />
-                <span style={{ fontSize: '9px', letterSpacing: '1px', color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase' }}>
+                <span style={{ fontSize: '9px', letterSpacing: '1px', color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', display: 'block' }}>
                   {pt.label}
                 </span>
               </div>
@@ -148,18 +142,18 @@ export default function NotreHistoirePage() {
       </section>
 
       {/* Section 3 — Nos valeurs */}
-      <section style={{ padding: '80px 60px', background: 'var(--cream)' }}>
-        <div style={{ textAlign: 'center', marginBottom: '60px' }}>
+      <section className="py-16 px-6 sm:px-12 md:py-20" style={{ background: 'var(--cream)' }}>
+        <div style={{ textAlign: 'center', marginBottom: '44px' }}>
           <p style={{ fontSize: '10px', letterSpacing: '5px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '12px' }}>
             Ce qui nous guide
           </p>
-          <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(26px, 3.5vw, 44px)', fontWeight: 300, color: 'var(--dark)', marginBottom: '12px' }}>
+          <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(26px, 3.5vw, 44px)', fontWeight: 300, color: 'var(--dark)', marginBottom: '12px', marginTop: 0 }}>
             Nos Valeurs
           </h2>
           <div style={{ width: '56px', height: '1px', background: 'var(--gold)', margin: '0 auto' }} />
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '24px', maxWidth: '1100px', margin: '0 auto' }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" style={{ maxWidth: '1100px', margin: '0 auto' }}>
           {[
             {
               icon: '◈',
@@ -198,14 +192,13 @@ export default function NotreHistoirePage() {
                 padding: '32px 28px',
                 background: 'white',
                 border: '1px solid rgba(201,169,110,0.15)',
-                transition: 'all 0.3s',
               }}
             >
               <div style={{ fontSize: '28px', color: 'var(--gold)', marginBottom: '16px' }}>{val.icon}</div>
-              <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '20px', fontWeight: 400, color: 'var(--dark)', marginBottom: '12px' }}>
-                {val.titre}
-              </h3>
-              <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.8, fontWeight: 300 }}>
+              <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '20px', fontWeight: 400, color: 'var(--dark)', marginBottom: '12px', marginTop: 0 }}>
+                {val.titre
+              }</h3>
+              <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.8, fontWeight: 300, margin: 0 }}>
                 {val.texte}
               </p>
             </div>
@@ -214,8 +207,8 @@ export default function NotreHistoirePage() {
       </section>
 
       {/* Section 4 — Les chiffres */}
-      <section style={{ background: 'var(--cream-deep)', padding: '80px 60px', borderTop: '1px solid rgba(201,169,110,0.2)', borderBottom: '1px solid rgba(201,169,110,0.2)' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0', maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
+      <section className="py-8 px-4 sm:p-10 md:p-12" style={{ background: 'var(--cream-deep)', borderTop: '1px solid rgba(201,169,110,0.2)', borderBottom: '1px solid rgba(201,169,110,0.2)' }}>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-4" style={{ maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
           {[
             { chiffre: '6', label: 'Phototypes couverts' },
             { chiffre: '95%', label: 'Ingrédients naturels' },
@@ -224,15 +217,16 @@ export default function NotreHistoirePage() {
           ].map((stat, i) => (
             <div
               key={stat.label}
+              className="px-2 md:border-r"
               style={{
-                padding: '40px 20px',
-                borderRight: i < 3 ? '1px solid rgba(201,169,110,0.2)' : 'none',
+                borderColor: 'rgba(201,169,110,0.2)',
+                borderRightStyle: i < 3 ? 'solid' : 'none',
               }}
             >
-              <p style={{ fontFamily: 'var(--font-serif)', fontSize: '52px', fontWeight: 300, color: 'var(--gold)', lineHeight: 1, marginBottom: '10px' }}>
+              <p style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(36px, 5vw, 52px)', fontWeight: 300, color: 'var(--gold)', lineHeight: 1, marginBottom: '10px', marginTop: 0 }}>
                 {stat.chiffre}
               </p>
-              <p style={{ fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 300 }}>
+              <p style={{ fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 300, margin: 0, lineHeight: 1.4 }}>
                 {stat.label}
               </p>
             </div>
@@ -241,21 +235,15 @@ export default function NotreHistoirePage() {
       </section>
 
       {/* Section 5 — CTA */}
-      <section
-        style={{
-          background: 'var(--dark)',
-          padding: '80px 60px',
-          textAlign: 'center',
-        }}
-      >
+      <section className="py-16 px-6 sm:py-20" style={{ background: 'var(--dark)', textAlign: 'center' }}>
         <p style={{ fontSize: '10px', letterSpacing: '5px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '20px' }}>
           Rejoignez l'aventure
         </p>
-        <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(28px, 4vw, 50px)', fontWeight: 300, color: 'white', marginBottom: '20px', lineHeight: 1.2 }}>
+        <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(28px, 4vw, 50px)', fontWeight: 300, color: 'white', marginBottom: '20px', lineHeight: 1.2, marginTop: 0 }}>
           Découvrez nos soins<br />
           <em style={{ color: 'var(--gold-light)', fontStyle: 'italic' }}>pensés pour vous</em>
         </h2>
-        <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)', fontWeight: 300, marginBottom: '40px', maxWidth: '480px', margin: '0 auto 40px', lineHeight: 1.8 }}>
+        <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)', fontWeight: 300, maxWidth: '480px', margin: '0 auto 40px', lineHeight: 1.8 }}>
           Chaque produit BRILLANCE SKIN est une promesse : sublimer votre peau,
           respecter votre carnation, révéler votre éclat naturel.
         </p>

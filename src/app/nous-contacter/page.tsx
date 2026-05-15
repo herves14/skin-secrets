@@ -21,7 +21,6 @@ export default function NousContacterPage() {
     e.preventDefault()
     setLoading(true)
 
-    // Génère un message WhatsApp avec les infos du formulaire
     const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
     const message = encodeURIComponent(
       `📩 *NOUVEAU MESSAGE — BRILLANCE SKIN*\n` +
@@ -45,27 +44,28 @@ export default function NousContacterPage() {
     <div style={{ fontFamily: 'var(--font-sans)', background: 'var(--cream)' }}>
 
       {/* Hero */}
-      <div style={{ background: 'var(--dark)', padding: '72px 60px', textAlign: 'center' }}>
+      <div className="px-6 py-16 md:py-20" style={{ background: 'var(--dark)', textAlign: 'center' }}>
         <p style={{ fontSize: '10px', letterSpacing: '5px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '14px' }}>
           Support client
         </p>
-        <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 300, color: 'white', marginBottom: '16px' }}>
+        <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 300, color: 'white', marginBottom: '16px', marginTop: 0 }}>
           Nous Contacter
         </h1>
-        <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)', fontWeight: 300, maxWidth: '500px', margin: '0 auto', lineHeight: 1.8 }}>
+        <p className="text-sm md:text-base" style={{ color: 'rgba(255,255,255,0.5)', fontWeight: 300, maxWidth: '500px', margin: '0 auto', lineHeight: 1.8 }}>
           Notre équipe est à votre écoute. Nous vous répondons dans les meilleurs délais.
         </p>
       </div>
 
       {/* Canaux de contact rapide */}
-      <div style={{ background: 'var(--cream-deep)', borderBottom: '1px solid rgba(201,169,110,0.2)', padding: '40px 60px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px', maxWidth: '900px', margin: '0 auto' }}>
+      <div className="px-4 py-10 sm:px-8 md:px-12" style={{ background: 'var(--cream-deep)', borderBottom: '1px solid rgba(201,169,110,0.2)' }}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 maxWidth-[900px] mx-auto" style={{ maxWidth: '900px', margin: '0 auto' }}>
 
           {/* WhatsApp */}
           <a
             href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${encodeURIComponent('Bonjour, je souhaite obtenir des informations.')}`}
             target="_blank"
             rel="noopener noreferrer"
+            className="block"
             style={{ textDecoration: 'none' }}
           >
             <div style={{
@@ -73,63 +73,60 @@ export default function NousContacterPage() {
               background: 'white',
               border: '1px solid rgba(201,169,110,0.15)',
               textAlign: 'center',
-              transition: 'all 0.2s',
-              cursor: 'pointer',
+              height: '100%',
             }}>
               <div style={{ fontSize: '36px', marginBottom: '12px' }}>📲</div>
-              <p style={{ fontFamily: 'var(--font-serif)', fontSize: '16px', fontWeight: 500, color: 'var(--dark)', marginBottom: '6px' }}>
+              <p style={{ fontFamily: 'var(--font-serif)', fontSize: '16px', fontWeight: 500, color: 'var(--dark)', marginBottom: '6px', marginTop: 0 }}>
                 WhatsApp
               </p>
-              <p style={{ fontSize: '12px', color: '#25D366', fontWeight: 400, marginBottom: '8px' }}>
+              <p style={{ fontSize: '12px', color: '#25D366', fontWeight: 400, marginBottom: '8px', marginTop: 0 }}>
                 Réponse en moins de 2h
               </p>
-              <p style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.5 }}>
+              <p style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.5, margin: 0 }}>
                 Lun–Sam, 8h–20h
               </p>
             </div>
           </a>
 
           {/* Email */}
-          <a href="mailto:contact@bismidbrillance.com" style={{ textDecoration: 'none' }}>
+          <a href="mailto:contact@bismidbrillance.com" className="block" style={{ textDecoration: 'none' }}>
             <div style={{
               padding: '28px 24px',
               background: 'white',
               border: '1px solid rgba(201,169,110,0.15)',
               textAlign: 'center',
-              transition: 'all 0.2s',
-              cursor: 'pointer',
+              height: '100%',
             }}>
               <div style={{ fontSize: '36px', marginBottom: '12px' }}>✉️</div>
-              <p style={{ fontFamily: 'var(--font-serif)', fontSize: '16px', fontWeight: 500, color: 'var(--dark)', marginBottom: '6px' }}>
+              <p style={{ fontFamily: 'var(--font-serif)', fontSize: '16px', fontWeight: 500, color: 'var(--dark)', marginBottom: '6px', marginTop: 0 }}>
                 Email
               </p>
-              <p style={{ fontSize: '12px', color: 'var(--gold)', fontWeight: 400, marginBottom: '8px' }}>
+              <p className="break-all" style={{ fontSize: '12px', color: 'var(--gold)', fontWeight: 400, marginBottom: '8px', marginTop: 0 }}>
                 contact@bismidbrillance.com
               </p>
-              <p style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.5 }}>
+              <p style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.5, margin: 0 }}>
                 Réponse sous 24h ouvrées
               </p>
             </div>
           </a>
 
           {/* FAQ */}
-          <a href="/faq" style={{ textDecoration: 'none' }}>
+          <a href="/faq" className="block" style={{ textDecoration: 'none' }}>
             <div style={{
               padding: '28px 24px',
               background: 'white',
               border: '1px solid rgba(201,169,110,0.15)',
               textAlign: 'center',
-              transition: 'all 0.2s',
-              cursor: 'pointer',
+              height: '100%',
             }}>
               <div style={{ fontSize: '36px', marginBottom: '12px' }}>💬</div>
-              <p style={{ fontFamily: 'var(--font-serif)', fontSize: '16px', fontWeight: 500, color: 'var(--dark)', marginBottom: '6px' }}>
+              <p style={{ fontFamily: 'var(--font-serif)', fontSize: '16px', fontWeight: 500, color: 'var(--dark)', marginBottom: '6px', marginTop: 0 }}>
                 FAQ
               </p>
-              <p style={{ fontSize: '12px', color: 'var(--gold)', fontWeight: 400, marginBottom: '8px' }}>
+              <p style={{ fontSize: '12px', color: 'var(--gold)', fontWeight: 400, marginBottom: '8px', marginTop: 0 }}>
                 Réponse immédiate
               </p>
-              <p style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.5 }}>
+              <p style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.5, margin: 0 }}>
                 Consultez nos questions fréquentes
               </p>
             </div>
@@ -139,28 +136,28 @@ export default function NousContacterPage() {
       </div>
 
       {/* Formulaire + Infos */}
-      <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '72px 40px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '60px', alignItems: 'start' }}>
+      <div className="px-4 py-12 sm:px-8 md:px-10 md:py-16" style={{ maxWidth: '1000px', margin: '0 auto' }}>
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-12 items-start">
 
           {/* Formulaire */}
           <div>
-            <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '10px' }}>
+            <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '10px', marginTop: 0 }}>
               Formulaire de contact
             </p>
-            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '32px', fontWeight: 300, color: 'var(--dark)', marginBottom: '8px' }}>
+            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '32px', fontWeight: 300, color: 'var(--dark)', marginBottom: '8px', marginTop: 0 }}>
               Envoyez-nous un message
             </h2>
-            <p style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 300, marginBottom: '36px', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 300, marginBottom: '36px', lineHeight: 1.6, marginTop: 0 }}>
               Remplissez ce formulaire et votre message sera envoyé directement à notre équipe via WhatsApp.
             </p>
 
             {submitted ? (
-              <div style={{ padding: '40px', background: 'rgba(46,125,50,0.06)', border: '1px solid rgba(46,125,50,0.2)', textAlign: 'center' }}>
-                <p style={{ fontSize: '48px', marginBottom: '16px' }}>✅</p>
-                <p style={{ fontFamily: 'var(--font-serif)', fontSize: '22px', color: 'var(--dark)', marginBottom: '10px' }}>
+              <div className="p-6 sm:p-10" style={{ background: 'rgba(46,125,50,0.06)', border: '1px solid rgba(46,125,50,0.2)', textAlign: 'center' }}>
+                <p style={{ fontSize: '48px', marginBottom: '16px', marginTop: 0 }}>✅</p>
+                <p style={{ fontFamily: 'var(--font-serif)', fontSize: '22px', color: 'var(--dark)', marginBottom: '10px', marginTop: 0 }}>
                   Message envoyé !
                 </p>
-                <p style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.7 }}>
+                <p style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.7, margin: 0 }}>
                   Votre message a été transmis à notre équipe via WhatsApp. Nous vous répondrons dans les meilleurs délais.
                 </p>
                 <button
@@ -178,7 +175,7 @@ export default function NousContacterPage() {
                   <label style={{ display: 'block', fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '10px' }}>
                     Type de demande *
                   </label>
-                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <div className="flex flex-wrap gap-2">
                     {[
                       { val: 'question', label: '❓ Question produit' },
                       { val: 'commande', label: '🛍️ Ma commande' },
@@ -209,7 +206,7 @@ export default function NousContacterPage() {
                 </div>
 
                 {/* Nom + Email */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label style={{ display: 'block', fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>
                       Nom complet *
@@ -301,7 +298,7 @@ export default function NousContacterPage() {
                   )}
                 </button>
 
-                <p style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
+                <p style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 }}>
                   En soumettant ce formulaire, vous serez redirigé vers WhatsApp avec votre message pré-rempli pour notre équipe.
                 </p>
               </form>
@@ -309,9 +306,9 @@ export default function NousContacterPage() {
           </div>
 
           {/* Informations de contact */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div className="flex flex-col gap-4">
 
-            <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '4px' }}>
+            <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '4px', marginTop: 0 }}>
               Informations
             </p>
 
@@ -320,8 +317,8 @@ export default function NousContacterPage() {
               <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
                 <span style={{ fontSize: '22px', flexShrink: 0 }}>📍</span>
                 <div>
-                  <p style={{ fontSize: '13px', fontWeight: 500, color: 'var(--dark)', marginBottom: '6px' }}>Adresse</p>
-                  <p style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.7 }}>
+                  <p style={{ fontSize: '13px', fontWeight: 500, color: 'var(--dark)', marginBottom: '6px', marginTop: 0 }}>Adresse</p>
+                  <p style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.7, margin: 0 }}>
                     Cotonou, République du Bénin<br />
                     Afrique de l'Ouest
                   </p>
@@ -333,8 +330,8 @@ export default function NousContacterPage() {
             <div style={{ padding: '20px', background: 'white', border: '1px solid rgba(201,169,110,0.15)' }}>
               <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
                 <span style={{ fontSize: '22px', flexShrink: 0 }}>🕐</span>
-                <div>
-                  <p style={{ fontSize: '13px', fontWeight: 500, color: 'var(--dark)', marginBottom: '10px' }}>Horaires d'ouverture</p>
+                <div className="w-full">
+                  <p style={{ fontSize: '13px', fontWeight: 500, color: 'var(--dark)', marginBottom: '10px', marginTop: 0 }}>Horaires d'ouverture</p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                     {[
                       { jour: 'Lundi — Vendredi', heure: '8h00 — 20h00' },
@@ -357,8 +354,8 @@ export default function NousContacterPage() {
             <div style={{ padding: '20px', background: 'white', border: '1px solid rgba(201,169,110,0.15)' }}>
               <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
                 <span style={{ fontSize: '22px', flexShrink: 0 }}>⚡</span>
-                <div>
-                  <p style={{ fontSize: '13px', fontWeight: 500, color: 'var(--dark)', marginBottom: '10px' }}>Temps de réponse</p>
+                <div className="w-full">
+                  <p style={{ fontSize: '13px', fontWeight: 500, color: 'var(--dark)', marginBottom: '10px', marginTop: 0 }}>Temps de réponse</p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {[
                       { canal: 'WhatsApp', temps: '< 2 heures', color: '#25D366' },
@@ -377,10 +374,10 @@ export default function NousContacterPage() {
 
             {/* Réseaux sociaux */}
             <div style={{ padding: '20px', background: 'var(--dark)', border: '1px solid rgba(201,169,110,0.1)' }}>
-              <p style={{ fontSize: '12px', fontWeight: 500, color: 'white', marginBottom: '14px' }}>
+              <p style={{ fontSize: '12px', fontWeight: 500, color: 'white', marginBottom: '14px', marginTop: 0 }}>
                 Suivez-nous
               </p>
-              <div style={{ display: 'flex', gap: '10px' }}>
+              <div className="flex flex-wrap gap-2">
                 {[
                   { label: 'Facebook', icon: 'f' },
                   { label: 'Instagram', icon: 'ig' },

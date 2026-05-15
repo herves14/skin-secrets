@@ -139,11 +139,11 @@ export default function FAQPage() {
     <div style={{ fontFamily: 'var(--font-sans)', background: 'var(--cream)' }}>
 
       {/* Hero */}
-      <div style={{ background: 'var(--dark)', padding: '72px 60px', textAlign: 'center' }}>
+      <div className="px-6 py-12 md:py-20" style={{ background: 'var(--dark)', textAlign: 'center' }}>
         <p style={{ fontSize: '10px', letterSpacing: '5px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '14px' }}>
           Aide & Support
         </p>
-        <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 300, color: 'white', marginBottom: '16px' }}>
+        <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 300, color: 'white', marginBottom: '16px', marginTop: 0 }}>
           Questions Fréquentes
         </h1>
         <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)', fontWeight: 300, maxWidth: '500px', margin: '0 auto', lineHeight: 1.8 }}>
@@ -151,21 +151,24 @@ export default function FAQPage() {
         </p>
       </div>
 
-      <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '64px 40px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr', gap: '48px', alignItems: 'start' }}>
+      <div className="max-w-[1000px] mx-auto px-4 py-8 md:py-16">
+        <div className="flex flex-col md:grid md:grid-cols-[240px_1fr] gap-8 lg:gap-12 items-start">
 
-          {/* Sidebar catégories */}
-          <div style={{ position: 'sticky', top: '24px' }}>
-            <p style={{ fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '16px' }}>
+          {/* Sidebar / Navigation Catégories */}
+          <div className="w-full md:sticky md:top-6">
+            <p style={{ fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '16px' }} className="hidden md:block">
               Catégories
             </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            
+            {/* Ruban horizontal défilant sur mobile, liste verticale sur desktop */}
+            <div className="flex overflow-x-auto pb-3 md:pb-0 md:flex-col gap-2 scrollbar-none snap-x w-full">
               {categories.map((cat) => (
                 <button
                   key={cat.id}
                   onClick={() => { setActiveCategorie(cat.id); setOpenQuestion(null) }}
+                  className="snap-aria-start whitespace-nowrap md:whitespace-normal flex-shrink-0"
                   style={{
-                    padding: '12px 16px',
+                    padding: '10px 16px',
                     background: activeCategorie === cat.id ? 'var(--dark)' : 'white',
                     border: '1px solid',
                     borderColor: activeCategorie === cat.id ? 'var(--dark)' : 'rgba(201,169,110,0.2)',
@@ -183,23 +186,23 @@ export default function FAQPage() {
                 >
                   <span>{cat.icon}</span>
                   <span>{cat.titre}</span>
-                  <span style={{ marginLeft: 'auto', fontSize: '10px', opacity: 0.5 }}>
+                  <span style={{ marginLeft: 'auto', fontSize: '10px', opacity: 0.5 }} className="hidden md:inline">
                     {cat.questions.length}
                   </span>
                 </button>
               ))}
             </div>
 
-            {/* Contact rapide */}
-            <div style={{ marginTop: '28px', padding: '20px', background: 'rgba(201,169,110,0.07)', border: '1px solid rgba(201,169,110,0.2)' }}>
-              <p style={{ fontSize: '12px', fontWeight: 500, color: 'var(--dark)', marginBottom: '8px' }}>
+            {/* Contact rapide - Masqué sur mobile pour éviter d'alourdir le haut de page */}
+            <div className="hidden md:block" style={{ marginTop: '28px', padding: '20px', background: 'rgba(201,169,110,0.07)', border: '1px solid rgba(201,169,110,0.2)' }}>
+              <p style={{ fontSize: '12px', fontWeight: 500, color: 'var(--dark)', marginBottom: '8px', marginTop: 0 }}>
                 Pas de réponse ?
               </p>
-              <p style={{ fontSize: '11px', color: 'var(--text-muted)', marginBottom: '14px', fontWeight: 300, lineHeight: 1.6 }}>
+              <p style={{ fontSize: '11px', color: 'var(--text-muted)', marginBottom: '14px', fontWeight: 300, lineHeight: 1.6, marginTop: 0 }}>
                 Notre équipe répond en moins de 2h sur WhatsApp.
               </p>
               <a
-                href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${encodeURIComponent('Bonjour, j\'ai une question...')}`}
+                href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${encodeURIComponent("Bonjour, j'ai une question...")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -222,15 +225,15 @@ export default function FAQPage() {
             </div>
           </div>
 
-          {/* Questions */}
-          <div>
-            <div style={{ marginBottom: '28px' }}>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '28px', fontWeight: 300, color: 'var(--dark)', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+          {/* Liste des Questions */}
+          <div className="w-full">
+            <div className="mb-6 md:mb-8">
+              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(22px, 3.5vw, 28px)', fontWeight: 300, color: 'var(--dark)', marginBottom: '4px', marginTop: 0, display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <span>{categorieActive?.icon}</span>
                 {categorieActive?.titre}
               </h2>
-              <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                {categorieActive?.questions.length} questions
+              <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: 0 }}>
+                {categorieActive?.questions.length} questions disponibles
               </p>
             </div>
 
@@ -250,9 +253,9 @@ export default function FAQPage() {
                   >
                     <button
                       onClick={() => setOpenQuestion(isOpen ? null : key)}
+                      className="px-4 py-4 sm:px-6"
                       style={{
                         width: '100%',
-                        padding: '20px 24px',
                         background: isOpen ? 'rgba(201,169,110,0.06)' : 'white',
                         border: 'none',
                         cursor: 'pointer',
@@ -281,13 +284,14 @@ export default function FAQPage() {
                         flexShrink: 0,
                         transform: isOpen ? 'rotate(45deg)' : 'none',
                         transition: 'all 0.2s',
+                        lineHeight: 1,
                       }}>
                         +
                       </span>
                     </button>
                     {isOpen && (
-                      <div style={{ padding: '0 24px 20px', background: 'rgba(201,169,110,0.03)', borderTop: '1px solid rgba(201,169,110,0.1)' }}>
-                        <p style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.85, paddingTop: '16px' }}>
+                      <div className="px-4 pb-5 sm:px-6" style={{ background: 'rgba(201,169,110,0.03)', borderTop: '1px solid rgba(201,169,110,0.1)' }}>
+                        <p style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.85, paddingTop: '14px', margin: 0 }}>
                           {item.r}
                         </p>
                       </div>
@@ -299,16 +303,16 @@ export default function FAQPage() {
           </div>
         </div>
 
-        {/* CTA contact bas de page */}
-        <div style={{ marginTop: '64px', background: 'var(--dark)', padding: '48px 40px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px', alignItems: 'center' }}>
+        {/* CTA Contact Bas de Page (Grid Responsif) */}
+        <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center className px-6 py-8 sm:p-10" style={{ background: 'var(--dark)' }}>
           <div>
-            <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '12px' }}>
+            <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '12px', marginTop: 0 }}>
               Besoin d'aide ?
             </p>
-            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '28px', fontWeight: 300, color: 'white', marginBottom: '12px', lineHeight: 1.2 }}>
+            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(22px, 3.5vw, 28px)', fontWeight: 300, color: 'white', marginBottom: '12px', lineHeight: 1.2, marginTop: 0 }}>
               Vous n'avez pas trouvé votre réponse ?
             </h3>
-            <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.5)', fontWeight: 300, lineHeight: 1.7 }}>
+            <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.5)', fontWeight: 300, lineHeight: 1.7, margin: 0 }}>
               Notre équipe est disponible du lundi au samedi de 8h à 20h pour répondre à toutes vos questions.
             </p>
           </div>
@@ -317,7 +321,7 @@ export default function FAQPage() {
               href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}`}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px 24px', background: '#25D366', color: 'white', textDecoration: 'none', fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: 500 }}
+              style={{ display: 'flex', alignItems: 'center', justifyOrigin: 'center', justifyContent: 'center', gap: '12px', padding: '16px 24px', background: '#25D366', color: 'white', textDecoration: 'none', fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: 500 }}
             >
               <span style={{ fontSize: '20px' }}>📲</span>
               Contacter sur WhatsApp

@@ -27,6 +27,7 @@ export default function PanierPage() {
   if (items.length === 0) {
     return (
       <div
+        className="px-6 py-16 md:py-24"
         style={{
           minHeight: '60vh',
           display: 'flex',
@@ -35,21 +36,21 @@ export default function PanierPage() {
           justifyContent: 'center',
           fontFamily: 'var(--font-sans)',
           gap: '20px',
-          padding: '60px',
         }}
       >
-        <p style={{ fontSize: '60px' }}>🛍️</p>
+        <p style={{ fontSize: '60px', margin: 0 }}>🛍️</p>
         <h1
+          className="text-2xl md:text-4xl text-center"
           style={{
             fontFamily: 'var(--font-serif)',
-            fontSize: '36px',
             fontWeight: 300,
             color: 'var(--dark)',
+            margin: 0,
           }}
         >
           Votre panier est vide
         </h1>
-        <p style={{ color: 'var(--text-muted)', fontSize: '14px' }}>
+        <p className="text-sm text-center" style={{ color: 'var(--text-muted)', margin: 0 }}>
           Découvrez nos produits et ajoutez vos favoris
         </p>
         <Link
@@ -73,15 +74,15 @@ export default function PanierPage() {
 
   return (
     <div
+      className="px-4 py-10 sm:px-8 md:px-10 md:py-16"
       style={{
         maxWidth: '1100px',
         margin: '0 auto',
-        padding: '60px 40px',
         fontFamily: 'var(--font-sans)',
       }}
     >
       {/* Header */}
-      <div style={{ marginBottom: '48px' }}>
+      <div className="mb-8 md:mb-12">
         <p
           style={{
             fontSize: '10px',
@@ -89,199 +90,184 @@ export default function PanierPage() {
             textTransform: 'uppercase',
             color: 'var(--gold)',
             marginBottom: '10px',
+            marginTop: 0,
           }}
         >
           Récapitulatif
         </p>
         <h1
+          className="text-3xl md:text-4xl"
           style={{
             fontFamily: 'var(--font-serif)',
-            fontSize: '42px',
             fontWeight: 300,
             color: 'var(--dark)',
+            margin: 0,
           }}
         >
           Mon Panier{' '}
-          <span style={{ fontSize: '20px', color: 'var(--text-muted)' }}>
+          <span style={{ fontSize: '18px', color: 'var(--text-muted)' }}>
             ({getCount()} article{getCount() > 1 ? 's' : ''})
           </span>
         </h1>
       </div>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 380px',
-          gap: '48px',
-          alignItems: 'start',
-        }}
-      >
+      {/* Grid Principal Responsive */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-10 lg:gap-12 items-start">
+        
         {/* Liste articles */}
         <div>
           {items.map((item) => (
             <div
               key={item.produit.id}
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '90px 1fr auto',
-                gap: '24px',
-                padding: '28px 0',
-                borderBottom: '1px solid rgba(201,169,110,0.15)',
-                alignItems: 'center',
-              }}
+              className="flex flex-col sm:grid sm:grid-cols-[90px_1fr_auto] gap-5 sm:gap-6 py-6 border-b border-[rgba(201,169,110,0.15)] relative"
             >
-              {/* Visuel produit */}
-              <div
-                style={{
-                  width: '90px',
-                  height: '110px',
-                  background:
-                    'linear-gradient(135deg, #F5EED8 0%, #C9A96E 60%, #8B6914 100%)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  overflow: 'hidden',
-                  position: 'relative',
-                }}
-              >
+              {/* Conteneur Rangée Haute Mobile (Visuel + Infos principales) */}
+              <div className="flex gap-4 sm:contents">
+                {/* Visuel produit */}
                 <div
                   style={{
-                    position: 'absolute',
-                    top: '5%',
-                    left: '10%',
-                    width: '18%',
-                    height: '85%',
-                    background: 'rgba(255,255,255,0.25)',
-                    borderRadius: '50%',
-                  }}
-                />
-                <span
-                  style={{
-                    fontFamily: 'var(--font-serif)',
-                    fontSize: '9px',
-                    fontWeight: 600,
-                    color: '#5C3D1E',
-                    textAlign: 'center',
-                    letterSpacing: '1px',
-                    lineHeight: 1.4,
-                    zIndex: 1,
+                    width: '90px',
+                    height: '110px',
+                    background: 'linear-gradient(135deg, #F5EED8 0%, #C9A96E 60%, #8B6914 100%)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    overflow: 'hidden',
+                    position: 'relative',
+                    flexShrink: 0,
                   }}
                 >
-                  BISMID
-                  <br />
-                  <em style={{ fontWeight: 300 }}>Brillance</em>
-                </span>
-              </div>
-
-              {/* Info */}
-              <div>
-                <p
-                  style={{
-                    fontSize: '9px',
-                    letterSpacing: '3px',
-                    textTransform: 'uppercase',
-                    color: 'var(--gold)',
-                    marginBottom: '6px',
-                  }}
-                >
-                  {item.produit.categorie}
-                </p>
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-serif)',
-                    fontSize: '20px',
-                    fontWeight: 400,
-                    color: 'var(--dark)',
-                    marginBottom: '8px',
-                    lineHeight: 1.2,
-                  }}
-                >
-                  {item.produit.nom}
-                </h3>
-                <p
-                  style={{
-                    fontSize: '13px',
-                    color: 'var(--text-muted)',
-                    marginBottom: '16px',
-                    fontWeight: 300,
-                  }}
-                >
-                  Prix unitaire : {formatPrix(item.produit.prix)}
-                </p>
-
-                {/* Quantité */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0' }}>
-                  <button
-                    onClick={() =>
-                      updateQuantite(item.produit.id, item.quantite - 1)
-                    }
+                  <div
                     style={{
-                      width: '36px',
-                      height: '36px',
-                      border: '1px solid rgba(201,169,110,0.4)',
-                      background: 'none',
-                      cursor: 'pointer',
-                      fontSize: '18px',
-                      color: 'var(--text)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
+                      position: 'absolute',
+                      top: '5%',
+                      left: '10%',
+                      width: '18%',
+                      height: '85%',
+                      background: 'rgba(255,255,255,0.25)',
+                      borderRadius: '50%',
                     }}
-                  >
-                    −
-                  </button>
+                  />
                   <span
                     style={{
-                      width: '48px',
+                      fontFamily: 'var(--font-serif)',
+                      fontSize: '9px',
+                      fontWeight: 600,
+                      color: '#5C3D1E',
                       textAlign: 'center',
-                      fontSize: '15px',
-                      fontWeight: 500,
-                      border: '1px solid rgba(201,169,110,0.4)',
-                      borderLeft: 'none',
-                      borderRight: 'none',
-                      height: '36px',
-                      lineHeight: '36px',
-                      color: 'var(--dark)',
+                      letterSpacing: '1px',
+                      lineHeight: 1.4,
+                      zIndex: 1,
                     }}
                   >
-                    {item.quantite}
+                    BISMID
+                    <br />
+                    <em style={{ fontWeight: 300 }}>Brillance</em>
                   </span>
-                  <button
-                    onClick={() =>
-                      updateQuantite(item.produit.id, item.quantite + 1)
-                    }
+                </div>
+
+                {/* Infos produit */}
+                <div className="flex-1 min-w-0">
+                  <p
                     style={{
-                      width: '36px',
-                      height: '36px',
-                      border: '1px solid rgba(201,169,110,0.4)',
-                      background: 'none',
-                      cursor: 'pointer',
-                      fontSize: '18px',
-                      color: 'var(--text)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
+                      fontSize: '9px',
+                      letterSpacing: '3px',
+                      textTransform: 'uppercase',
+                      color: 'var(--gold)',
+                      marginBottom: '4px',
+                      marginTop: 0,
                     }}
                   >
-                    +
-                  </button>
+                    {item.produit.categorie}
+                  </p>
+                  <h3
+                    className="text-lg md:text-xl truncate"
+                    style={{
+                      fontFamily: 'var(--font-serif)',
+                      fontWeight: 400,
+                      color: 'var(--dark)',
+                      marginBottom: '6px',
+                      lineHeight: 1.2,
+                      marginTop: 0,
+                    }}
+                  >
+                    {item.produit.nom}
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: '13px',
+                      color: 'var(--text-muted)',
+                      marginBottom: '12px',
+                      fontWeight: 300,
+                      marginTop: 0,
+                    }}
+                  >
+                    Prix unitaire : {formatPrix(item.produit.prix)}
+                  </p>
+
+                  {/* Quantité (Visible ici sur PC, s'aligne bien sur mobile) */}
+                  <div className="flex items-center gap-0">
+                    <button
+                      onClick={() => updateQuantite(item.produit.id, item.quantite - 1)}
+                      style={{
+                        width: '32px',
+                        height: '32px',
+                        border: '1px solid rgba(201,169,110,0.4)',
+                        background: 'none',
+                        cursor: 'pointer',
+                        fontSize: '16px',
+                        color: 'var(--text)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      −
+                    </button>
+                    <span
+                      style={{
+                        width: '40px',
+                        textAlign: 'center',
+                        fontSize: '14px',
+                        fontWeight: 500,
+                        border: '1px solid rgba(201,169,110,0.4)',
+                        borderLeft: 'none',
+                        borderRight: 'none',
+                        height: '32px',
+                        lineHeight: '32px',
+                        color: 'var(--dark)',
+                      }}
+                    >
+                      {item.quantite}
+                    </span>
+                    <button
+                      onClick={() => updateQuantite(item.produit.id, item.quantite + 1)}
+                      style={{
+                        width: '32px',
+                        height: '32px',
+                        border: '1px solid rgba(201,169,110,0.4)',
+                        background: 'none',
+                        cursor: 'pointer',
+                        fontSize: '16px',
+                        color: 'var(--text)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      +
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              {/* Prix + supprimer */}
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'flex-end',
-                  gap: '16px',
-                }}
-              >
+              {/* Prix Total de l'article + Bouton Supprimer */}
+              <div className="flex sm:flex-col justify-between sm:justify-center items-center sm:items-flex-end gap-3 mt-2 sm:mt-0 pt-4 sm:pt-0 border-t border-dashed border-[rgba(201,169,110,0.1)] sm:border-none">
                 <span
                   style={{
                     fontFamily: 'var(--font-serif)',
-                    fontSize: '22px',
+                    fontSize: '20px',
                     fontWeight: 500,
                     color: 'var(--dark)',
                     whiteSpace: 'nowrap',
@@ -296,7 +282,7 @@ export default function PanierPage() {
                     border: 'none',
                     cursor: 'pointer',
                     fontSize: '11px',
-                    letterSpacing: '2px',
+                    letterSpacing: '1px',
                     textTransform: 'uppercase',
                     color: 'var(--text-muted)',
                     textDecoration: 'underline',
@@ -309,8 +295,8 @@ export default function PanierPage() {
             </div>
           ))}
 
-          {/* Vider panier */}
-          <div style={{ marginTop: '24px' }}>
+          {/* Action vider panier */}
+          <div className="mt-6">
             <button
               onClick={clearCart}
               style={{
@@ -330,14 +316,13 @@ export default function PanierPage() {
           </div>
         </div>
 
-        {/* Récapitulatif commande */}
+        {/* Bloc Récapitulatif de droite */}
         <div
+          className="w-full sticky top-24"
           style={{
             background: 'var(--cream-deep)',
             border: '1px solid rgba(201,169,110,0.2)',
-            padding: '32px',
-            position: 'sticky',
-            top: '100px',
+            padding: '24px sm:padding-32px',
           }}
         >
           <h2
@@ -346,60 +331,62 @@ export default function PanierPage() {
               fontSize: '22px',
               fontWeight: 400,
               color: 'var(--dark)',
-              marginBottom: '28px',
+              marginBottom: '24px',
               paddingBottom: '16px',
               borderBottom: '1px solid rgba(201,169,110,0.2)',
+              marginTop: 0,
             }}
           >
             Récapitulatif
           </h2>
 
-          {/* Lignes articles */}
-          {items.map((item) => (
-            <div
-              key={item.produit.id}
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'flex-start',
-                marginBottom: '12px',
-                gap: '12px',
-              }}
-            >
-              <span
+          {/* Liste condensée des sous-totaux */}
+          <div className="max-h-[180px] overflow-y-auto mb-4 pr-1">
+            {items.map((item) => (
+              <div
+                key={item.produit.id}
                 style={{
-                  fontSize: '12px',
-                  color: 'var(--text-muted)',
-                  lineHeight: 1.5,
-                  flex: 1,
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'flex-start',
+                  marginBottom: '12px',
+                  gap: '12px',
                 }}
               >
-                {item.produit.nom}{' '}
-                <span style={{ color: 'var(--gold)' }}>×{item.quantite}</span>
-              </span>
-              <span
-                style={{
-                  fontSize: '13px',
-                  fontWeight: 500,
-                  color: 'var(--dark)',
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                {formatPrix(item.produit.prix * item.quantite)}
-              </span>
-            </div>
-          ))}
+                <span
+                  style={{
+                    fontSize: '12px',
+                    color: 'var(--text-muted)',
+                    lineHeight: 1.5,
+                    flex: 1,
+                  }}
+                >
+                  {item.produit.nom}{' '}
+                  <span style={{ color: 'var(--gold)' }}>×{item.quantite}</span>
+                </span>
+                <span
+                  style={{
+                    fontSize: '13px',
+                    fontWeight: 500,
+                    color: 'var(--dark)',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {formatPrix(item.produit.prix * item.quantite)}
+                </span>
+              </div>
+            ))}
+          </div>
 
-          {/* Total */}
+          {/* Prix total final */}
           <div
             style={{
               borderTop: '1px solid rgba(201,169,110,0.2)',
-              marginTop: '20px',
               paddingTop: '20px',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginBottom: '28px',
+              marginBottom: '24px',
             }}
           >
             <span
@@ -415,7 +402,7 @@ export default function PanierPage() {
             <span
               style={{
                 fontFamily: 'var(--font-serif)',
-                fontSize: '28px',
+                fontSize: '26px',
                 fontWeight: 500,
                 color: 'var(--dark)',
               }}
@@ -424,12 +411,12 @@ export default function PanierPage() {
             </span>
           </div>
 
-          {/* Bouton WhatsApp */}
+          {/* Actions de conversion de commande */}
           <button
             onClick={handleWhatsApp}
             style={{
               width: '100%',
-              padding: '18px',
+              padding: '16px',
               background: '#25D366',
               color: 'white',
               border: 'none',
@@ -446,7 +433,7 @@ export default function PanierPage() {
               marginBottom: '12px',
             }}
           >
-            <span style={{ fontSize: '20px' }}>📲</span>
+            <span style={{ fontSize: '18px' }}>📲</span>
             Commander via WhatsApp
           </button>
 
@@ -465,18 +452,18 @@ export default function PanierPage() {
               textDecoration: 'none',
               fontFamily: 'var(--font-sans)',
               textAlign: 'center',
-              marginBottom: '20px',
+              marginBottom: '16px',
             }}
           >
             Continuer mes achats
           </Link>
 
-          {/* Note */}
+          {/* Informations complémentaires */}
           <div
             style={{
-              background: 'rgba(201,169,110,0.08)',
-              border: '1px solid rgba(201,169,110,0.2)',
-              padding: '16px',
+              background: 'rgba(201,169,110,0.06)',
+              border: '1px solid rgba(201,169,110,0.15)',
+              padding: '14px',
               borderRadius: '2px',
             }}
           >
@@ -484,17 +471,16 @@ export default function PanierPage() {
               style={{
                 fontSize: '11px',
                 color: 'var(--text-muted)',
-                lineHeight: 1.7,
+                lineHeight: 1.6,
                 textAlign: 'center',
+                margin: 0,
               }}
             >
-              📲 En cliquant sur <strong>Commander via WhatsApp</strong>,
-              vous serez redirigé vers WhatsApp avec votre commande
-              pré-remplie. Notre équipe vous communiquera le numéro
-              de dépôt pour effectuer votre paiement.
+              📲 En cliquant sur <strong>Commander via WhatsApp</strong>, votre message sera pré-rempli. Notre équipe vous contactera pour valider le dépôt et la livraison.
             </p>
           </div>
         </div>
+
       </div>
     </div>
   )

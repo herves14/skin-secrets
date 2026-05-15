@@ -119,20 +119,20 @@ export default function BlogPage() {
     <div style={{ fontFamily: 'var(--font-sans)', background: 'var(--cream)' }}>
 
       {/* Hero */}
-      <div style={{ background: 'var(--dark)', padding: '72px 60px', textAlign: 'center' }}>
-        <p style={{ fontSize: '10px', letterSpacing: '5px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '14px' }}>
+      <div className="px-4 py-12 md:px-14 md:py-16" style={{ background: 'var(--dark)', textAlign: 'center' }}>
+        <p style={{ fontSize: '10px', letterSpacing: '5px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '14px', marginTop: 0 }}>
           Conseils & Expertise
         </p>
-        <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 300, color: 'white', marginBottom: '16px' }}>
+        <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(28px, 4.5vw, 48px)', fontWeight: 300, color: 'white', marginBottom: '16px', marginTop: 0, lineHeight: 1.2 }}>
           Le Journal BRILLANCE SKIN
         </h1>
-        <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)', fontWeight: 300, maxWidth: '520px', margin: '0 auto', lineHeight: 1.8 }}>
+        <p className="m-0" style={{ fontSize: '13px', color: 'rgba(255,255,255,0.5)', fontWeight: 300, maxWidth: '520px', margin: '0 auto', lineHeight: 1.8 }}>
           Conseils d'experts, routines sur-mesure, décryptages d'ingrédients et actualités beauté pour chaque carnation.
         </p>
       </div>
 
-      {/* Filtres catégories */}
-      <div style={{ background: 'var(--cream-deep)', borderBottom: '1px solid rgba(201,169,110,0.2)', padding: '18px 60px', display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+      {/* Filtres catégories : Scrollable horizontalement sur mobile */}
+      <div className="px-4 py-4 md:px-14 flex gap-2 items-center overflow-x-auto scrollbar-none whitespace-nowrap" style={{ background: 'var(--cream-deep)', borderBottom: '1px solid rgba(201,169,110,0.2)' }}>
         {categories.map((cat) => (
           <button
             key={cat}
@@ -156,47 +156,49 @@ export default function BlogPage() {
         ))}
       </div>
 
-      <div style={{ padding: '64px 60px' }}>
+      {/* Conteneur des grilles d'articles */}
+      <div className="px-4 py-10 md:px-14 md:py-16">
 
-        {/* Articles featured (3 en grille) */}
+        {/* Articles featured : 1 colonne sur mobile, 3 colonnes dès "lg" */}
         {showFeatured && (
           <>
-            <div style={{ marginBottom: '16px' }}>
-              <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '8px' }}>
+            <div style={{ marginBottom: '20px' }}>
+              <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '0', marginTop: 0 }}>
                 À la une
               </p>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '24px', marginBottom: '64px' }}>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12 md:mb-16">
               {featured.map((article) => (
                 <ArticleCard key={article.id} article={article} featured />
               ))}
             </div>
 
-            <div style={{ width: '100%', height: '1px', background: 'rgba(201,169,110,0.2)', marginBottom: '52px' }} />
+            <div style={{ width: '100%', height: '1px', background: 'rgba(201,169,110,0.2)', marginBottom: '40px' }} />
           </>
         )}
 
-        {/* Tous les articles filtrés */}
+        {/* Tous les articles filtrés : 1 colonne sur mobile, 2 sur tablette, 3 sur grand écran */}
         {articlesFiltres.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px 0' }}>
-            <p style={{ fontFamily: 'var(--font-serif)', fontSize: '24px', color: 'var(--text-muted)' }}>
+            <p className="m-0" style={{ fontFamily: 'var(--font-serif)', fontSize: '24px', color: 'var(--text-muted)' }}>
               Aucun article dans cette catégorie
             </p>
           </div>
         ) : (
           <>
             {!showFeatured && (
-              <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '24px' }}>
+              <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '24px', marginTop: 0 }}>
                 {articlesFiltres.length} article{articlesFiltres.length > 1 ? 's' : ''} — {activeCategorie}
               </p>
             )}
             {showFeatured && autres.length > 0 && (
-              <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '24px' }}>
+              <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '24px', marginTop: 0 }}>
                 Tous les articles
               </p>
             )}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '32px' }}>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
               {(showFeatured ? autres : articlesFiltres).map((article) => (
                 <ArticleCard key={article.id} article={article} />
               ))}
@@ -206,23 +208,25 @@ export default function BlogPage() {
 
       </div>
 
-      {/* Newsletter */}
-      <div style={{ background: 'var(--dark)', padding: '64px 60px', textAlign: 'center', borderTop: '1px solid rgba(201,169,110,0.1)' }}>
-        <p style={{ fontSize: '10px', letterSpacing: '5px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '12px' }}>
+      {/* Section Newsletter adaptative */}
+      <div className="px-4 py-12 md:px-14 md:py-16" style={{ background: 'var(--dark)', textAlign: 'center', borderTop: '1px solid rgba(201,169,110,0.1)' }}>
+        <p style={{ fontSize: '10px', letterSpacing: '5px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '12px', marginTop: 0 }}>
           Ne rien manquer
         </p>
-        <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(24px, 3vw, 38px)', fontWeight: 300, color: 'white', marginBottom: '12px' }}>
+        <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(24px, 3vw, 38px)', fontWeight: 300, color: 'white', marginBottom: '12px', marginTop: 0 }}>
           Recevez nos conseils beauté
         </h2>
-        <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.45)', marginBottom: '32px', fontWeight: 300 }}>
+        <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.45)', marginBottom: '28px', fontWeight: 300, marginTop: 0 }}>
           Nouveaux articles, astuces experts et offres exclusives directement dans votre boîte mail.
         </p>
-        <div style={{ display: 'flex', maxWidth: '440px', margin: '0 auto', border: '1px solid rgba(201,169,110,0.3)' }}>
+        
+        {/* Formulaire empilé sur mobile, aligné sur desktop */}
+        <div className="flex flex-col sm:flex-row max-w-[440px] mx-auto" style={{ border: '1px solid rgba(201,169,110,0.3)' }}>
           <input
             type="email"
             placeholder="Votre adresse e-mail"
+            className="w-full sm:flex-1"
             style={{
-              flex: 1,
               padding: '14px 20px',
               background: 'rgba(255,255,255,0.05)',
               border: 'none',
@@ -232,7 +236,7 @@ export default function BlogPage() {
               outline: 'none',
             }}
           />
-          <button style={{
+          <button className="w-full sm:w-auto" style={{
             padding: '14px 24px',
             background: 'var(--gold)',
             color: 'var(--dark)',
@@ -254,7 +258,7 @@ export default function BlogPage() {
   )
 }
 
-// ─── Composant carte article ───────────────────────────────
+// ─── Composant carte article (Inchangé mais contraint par le parent Grid) ───────────────────────────────
 function ArticleCard({ article, featured = false }: { article: typeof articles[0]; featured?: boolean }) {
   const [hovered, setHovered] = useState(false)
 
@@ -264,6 +268,7 @@ function ArticleCard({ article, featured = false }: { article: typeof articles[0
       style={{ textDecoration: 'none' }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      className="block h-full"
     >
       <div
         style={{
@@ -277,7 +282,6 @@ function ArticleCard({ article, featured = false }: { article: typeof articles[0
           flexDirection: 'column',
         }}
       >
-        {/* Image */}
         <div
           style={{
             height: featured ? '220px' : '180px',
@@ -290,7 +294,6 @@ function ArticleCard({ article, featured = false }: { article: typeof articles[0
             flexShrink: 0,
           }}
         >
-          {/* Badge catégorie */}
           <div style={{
             position: 'absolute',
             top: '14px',
@@ -307,7 +310,6 @@ function ArticleCard({ article, featured = false }: { article: typeof articles[0
           </div>
         </div>
 
-        {/* Contenu */}
         <div style={{ padding: '22px 20px 20px', display: 'flex', flexDirection: 'column', flex: 1 }}>
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '12px' }}>
             <span style={{ fontSize: '10px', color: 'var(--gold)', letterSpacing: '1px' }}>
@@ -326,6 +328,7 @@ function ArticleCard({ article, featured = false }: { article: typeof articles[0
             color: 'var(--dark)',
             lineHeight: 1.3,
             marginBottom: '10px',
+            marginTop: 0
           }}>
             {article.titre}
           </h3>
@@ -337,6 +340,7 @@ function ArticleCard({ article, featured = false }: { article: typeof articles[0
             fontWeight: 300,
             flex: 1,
             marginBottom: '16px',
+            marginTop: 0,
             display: '-webkit-box',
             WebkitLineClamp: 3,
             WebkitBoxOrient: 'vertical',

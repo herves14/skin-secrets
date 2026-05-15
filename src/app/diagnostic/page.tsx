@@ -142,8 +142,6 @@ function getConseilPhototype(pt: string) {
 
 function getRecommandations(reponses: Record<string, string | string[]>) {
   const problemes = (reponses.problemes as string[]) || []
-  const phototype = reponses.phototype as string
-  const typePeau = reponses.type_peau as string
   const gammes: { nom: string; desc: string; href: string; priorite: number }[] = []
 
   if (problemes.includes('taches')) gammes.push({ nom: 'Anti-Taches', desc: 'Corrige l\'hyperpigmentation.', href: '/boutique?gamme=Anti-Taches', priorite: 10 })
@@ -167,7 +165,6 @@ export default function DiagnosticPage() {
   const handleReponse = (questionId: string, valeur: string, type: 'single' | 'multi') => {
     if (type === 'single') {
       setReponses((prev) => ({ ...prev, [questionId]: valeur }))
-      // Auto-next pour le phototype pour fluidifier
       if (questionId === 'phototype') setTimeout(handleNext, 400)
     } else {
       setReponses((prev) => {
@@ -202,15 +199,21 @@ export default function DiagnosticPage() {
     else setEtapeActuelle(0)
   }
 
+  // ÉCRAN D'ACCUEIL
   if (etapeActuelle === 0 && !termine) {
     return (
-      <div style={{ fontFamily: 'var(--font-sans)', background: 'var(--dark)', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px' }}>
-        <div style={{ textAlign: 'center', maxWidth: '600px' }}>
-          <p style={{ color: 'var(--gold)', letterSpacing: '4px', textTransform: 'uppercase', fontSize: '10px', marginBottom: '20px' }}>Analyse Cutanée</p>
-          <h1 style={{ fontFamily: 'var(--font-serif)', color: 'white', fontSize: '48px', fontWeight: 300, marginBottom: '30px' }}>Votre routine sur-mesure</h1>
+      <div className="min-h-screen flex items-center justify-center p-6 md:p-10" style={{ fontFamily: 'var(--font-sans)', background: 'var(--dark)' }}>
+        <div className="text-center max-w-[600px] w-full">
+          <p style={{ color: 'var(--gold)', letterSpacing: '4px', textTransform: 'uppercase', fontSize: '10px', marginBottom: '16px' }}>
+            Analyse Cutanée
+          </p>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-light mb-8 text-white" style={{ fontFamily: 'var(--font-serif)', lineHeight: 1.2 }}>
+            Votre routine sur-mesure
+          </h1>
           <button 
             onClick={() => setEtapeActuelle(1)}
-            style={{ padding: '18px 40px', background: 'var(--gold)', color: 'var(--dark)', border: 'none', cursor: 'pointer', fontWeight: 600, letterSpacing: '2px' }}
+            className="w-full sm:w-auto px-8 py-4 text-xs sm:text-sm font-semibold tracking-widest transition-all hover:opacity-90"
+            style={{ background: 'var(--gold)', color: 'var(--dark)', border: 'none', cursor: 'pointer' }}
           >
             COMMENCER LE DIAGNOSTIC
           </button>
@@ -219,35 +222,41 @@ export default function DiagnosticPage() {
     )
   }
 
+  // ÉCRAN DE RÉSULTATS
   if (termine) {
     const pt = reponses.phototype as string
     const recs = getRecommandations(reponses)
     return (
-      <div style={{ padding: '80px 20px', background: 'var(--cream)', minHeight: '100vh', fontFamily: 'var(--font-sans)' }}>
-        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-          <header style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '36px' }}>Résultats de votre analyse</h1>
-            <div style={{ width: '50px', height: '2px', background: 'var(--gold)', margin: '20px auto' }} />
+      <div className="min-h-screen py-12 px-4 sm:px-6" style={{ background: 'var(--cream)', fontFamily: 'var(--font-sans)' }}>
+        <div className="max-w-[800px] mx-auto">
+          <header className="text-center mb-10 md:mb-14">
+            <h1 className="text-2xl sm:text-3xl font-light" style={{ fontFamily: 'var(--font-serif)' }}>Résultats de votre analyse</h1>
+            <div style={{ width: '50px', height: '2px', background: 'var(--gold)', margin: '16px auto' }} />
           </header>
           
-          <div style={{ background: 'white', padding: '40px', borderRadius: '12px', boxShadow: '0 10px 40px rgba(0,0,0,0.05)', marginBottom: '40px', display: 'flex', gap: '30px', alignItems: 'center' }}>
-             <img src={`/diagnostic/phototype${pt}.jpg`} style={{ width: '120px', height: '120px', borderRadius: '50%', objectFit: 'cover', border: '4px solid var(--gold)' }} alt="Phototype" />
+          <div className="bg-white p-6 sm:p-8 rounded-xl shadow-sm mb-8 flex flex-col sm:flex-row gap-6 items-center text-center sm:text-left">
+             <img 
+               src={`/diagnostic/phototype${pt}.jpg`} 
+               className="w-24 height-24 sm:w-28 sm:h-28 rounded-full object-cover flex-shrink-0" 
+               style={{ border: '3px solid var(--gold)' }} 
+               alt="Phototype" 
+             />
              <div>
-               <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '24px' }}>{getPhototypeName(pt)}</h2>
-               <p style={{ color: '#666', marginTop: '10px' }}>{getConseilPhototype(pt)}</p>
+               <h2 className="text-xl sm:text-2xl font-normal" style={{ fontFamily: 'var(--font-serif)' }}>{getPhototypeName(pt)}</h2>
+               <p className="text-sm mt-2 text-gray-600 leading-relaxed">{getConseilPhototype(pt)}</p>
              </div>
           </div>
 
-          <h3 style={{ marginBottom: '20px', fontFamily: 'var(--font-serif)' }}>Routine suggérée</h3>
-          <div style={{ display: 'grid', gap: '15px' }}>
+          <h3 className="text-lg font-medium mb-4" style={{ fontFamily: 'var(--font-serif)' }}>Routine suggérée</h3>
+          <div className="grid gap-3">
             {recs.map((r) => (
-              <Link key={r.nom} href={r.href} style={{ textDecoration: 'none', color: 'inherit' }}>
-                <div style={{ background: 'white', padding: '25px', border: '1px solid rgba(0,0,0,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <Link key={r.nom} href={r.href} className="no-underline color-inherit group">
+                <div className="bg-white p-5 sm:p-6 border border-gray-100 flex justify-between items-center transition-all hover:border-gray-300">
                   <div>
-                    <strong style={{ display: 'block', fontSize: '18px' }}>Gamme {r.nom}</strong>
-                    <span style={{ color: '#888', fontSize: '14px' }}>{r.desc}</span>
+                    <strong className="block text-base sm:text-lg font-medium">Gamme {r.nom}</strong>
+                    <span className="text-xs sm:text-sm text-gray-400 mt-0.5 block">{r.desc}</span>
                   </div>
-                  <span style={{ color: 'var(--gold)' }}>→</span>
+                  <span className="text-xl transition-transform group-hover:translate-x-1" style={{ color: 'var(--gold)' }}>→</span>
                 </div>
               </Link>
             ))}
@@ -257,23 +266,27 @@ export default function DiagnosticPage() {
     )
   }
 
+  // ÉCRAN DE QUESTIONS
   return (
-    <div style={{ fontFamily: 'var(--font-sans)', background: 'white', minHeight: '100vh' }}>
-      <div style={{ height: '5px', background: '#f0f0f0' }}>
-        <div style={{ height: '100%', width: `${progression}%`, background: 'var(--gold)', transition: 'width 0.5s' }} />
+    <div className="min-h-screen bg-white" style={{ fontFamily: 'var(--font-sans)' }}>
+      {/* Barre de progression */}
+      <div className="h-1.5 w-full bg-gray-100">
+        <div className="h-full bg-gold transition-all duration-500" style={{ width: `${progression}%`, background: 'var(--gold)' }} />
       </div>
 
-      <div style={{ maxWidth: '700px', margin: '0 auto', padding: '80px 20px' }}>
-        <span style={{ color: 'var(--gold)', fontWeight: 600, fontSize: '12px' }}>0{etapeActuelle} / 0{questions.length}</span>
-        <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '32px', marginTop: '10px', marginBottom: '10px' }}>{questionActuelle.titre}</h2>
-        <p style={{ color: '#888', marginBottom: '50px' }}>{questionActuelle.sous_titre}</p>
+      <div className="max-w-[700px] mx-auto px-4 py-12 sm:py-20">
+        <span className="font-semibold text-xs tracking-wider" style={{ color: 'var(--gold)' }}>
+          0{etapeActuelle} / 0{questions.length}
+        </span>
+        <h2 className="text-2xl sm:text-3xl font-light mt-3 mb-2" style={{ fontFamily: 'var(--font-serif)', lineHeight: 1.3 }}>
+          {questionActuelle.titre}
+        </h2>
+        <p className="text-sm text-gray-400 mb-8 sm:mb-12">{questionActuelle.sous_titre}</p>
 
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: questionActuelle.id === 'phototype' ? 'repeat(3, 1fr)' : 'repeat(2, 1fr)', 
-          gap: '15px', 
-          marginBottom: '50px' 
-        }}>
+        {/* Grille adaptative : 2 colonnes sur mobile, 3 uniquement pour le phototype sur tablette/desktop */}
+        <div className={`grid gap-3 sm:gap-4 mb-10 sm:mb-14 ${
+          questionActuelle.id === 'phototype' ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2'
+        }`}>
           {questionActuelle.reponses.map((rep) => {
             const active = isSelected(questionActuelle.id, rep.valeur)
             const isPhoto = questionActuelle.id === 'phototype'
@@ -282,43 +295,46 @@ export default function DiagnosticPage() {
               <button
                 key={rep.valeur}
                 onClick={() => handleReponse(questionActuelle.id, rep.valeur, questionActuelle.type)}
+                className="p-4 sm:p-6 flex flex-col items-center gap-3 transition-all duration-200 border-2 select-none"
                 style={{
-                  padding: '20px',
                   background: active ? 'rgba(201,169,110,0.05)' : 'white',
-                  border: `2px solid ${active ? 'var(--gold)' : '#f0f0f0'}`,
+                  borderColor: active ? 'var(--gold)' : '#f3f4f6',
                   cursor: 'pointer',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: '15px',
-                  transition: 'all 0.2s ease'
                 }}
               >
                 {isPhoto ? (
-                  <div style={{ width: '70px', height: '70px', borderRadius: '50%', overflow: 'hidden', border: '1px solid #eee' }}>
-                    <img src={rep.icon} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt={rep.label} />
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-gray-100 flex-shrink-0">
+                    <img src={rep.icon} className="w-full h-full object-cover" alt={rep.label} />
                   </div>
                 ) : (
-                  <span style={{ fontSize: '30px' }}>{rep.icon}</span>
+                  <span className="text-2xl sm:text-3xl">{rep.icon}</span>
                 )}
-                <span style={{ fontSize: '13px', textAlign: 'center', fontWeight: active ? 600 : 400 }}>{rep.label}</span>
+                <span className="text-xs sm:text-sm text-center leading-tight" style={{ fontWeight: active ? 600 : 400 }}>
+                  {rep.label}
+                </span>
               </button>
             )
           })}
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <button onClick={handlePrev} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#aaa' }}>← Retour</button>
+        {/* Actions de navigation */}
+        <div className="flex justify-between items-center pt-4 border-t border-gray-50">
+          <button 
+            onClick={handlePrev} 
+            className="bg-transparent border-none cursor-pointer text-sm text-gray-400 hover:text-gray-600 transition-colors py-2"
+          >
+            ← Retour
+          </button>
+          
           <button 
             onClick={handleNext} 
             disabled={!canNext()}
+            className="px-8 py-3.5 sm:px-12 text-xs sm:text-sm font-semibold tracking-wider transition-all"
             style={{ 
-              padding: '16px 50px', 
-              background: canNext() ? 'var(--dark)' : '#eee', 
-              color: canNext() ? 'var(--gold)' : '#aaa', 
+              background: canNext() ? 'var(--dark)' : '#f3f4f6', 
+              color: canNext() ? 'var(--gold)' : '#9ca3af', 
               border: 'none', 
               cursor: canNext() ? 'pointer' : 'default',
-              fontWeight: 600
             }}
           >
             {etapeActuelle === questions.length ? 'RÉSULTATS' : 'SUIVANT'}
