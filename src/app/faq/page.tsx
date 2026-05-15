@@ -73,7 +73,7 @@ const categories = [
       },
       {
         q: 'Où sont fabriqués les produits ?',
-        r: 'Tous nos produits ont été fabriqués en France, dans des laboratoires certifiés respectant les normes européennes les plus strictes. La formulation, la fabrication et le contrôle qualité sont réalisés en France.',
+        r: 'Tous nos produits sont fabriqués en France, dans des laboratoires certifiés respectant les normes européennes les plus strictes. La formulation, la fabrication et le contrôle qualité sont réalisés en France.',
       },
       {
         q: 'Quelle est la durée de conservation des produits ?',
@@ -161,12 +161,20 @@ export default function FAQPage() {
             </p>
             
             {/* Ruban horizontal défilant sur mobile, liste verticale sur desktop */}
-            <div className="flex overflow-x-auto pb-3 md:pb-0 md:flex-col gap-2 scrollbar-none snap-x w-full">
+            <div 
+              className="flex overflow-x-auto pb-3 md:pb-0 md:flex-col gap-2 scrollbar-none snap-x w-full"
+              style={{ overscrollBehaviorX: 'contain' }}
+            >
               {categories.map((cat) => (
                 <button
                   key={cat.id}
-                  onClick={() => { setActiveCategorie(cat.id); setOpenQuestion(null) }}
-                  className="snap-aria-start whitespace-nowrap md:whitespace-normal flex-shrink-0"
+                  type="button"
+                  onClick={(e) => { 
+                    e.preventDefault();
+                    setActiveCategorie(cat.id); 
+                    setOpenQuestion(null);
+                  }}
+                  className="snap-start whitespace-nowrap md:whitespace-normal flex-shrink-0"
                   style={{
                     padding: '10px 16px',
                     background: activeCategorie === cat.id ? 'var(--dark)' : 'white',
@@ -181,7 +189,6 @@ export default function FAQPage() {
                     display: 'flex',
                     alignItems: 'center',
                     gap: '10px',
-                    transition: 'all 0.2s',
                   }}
                 >
                   <span>{cat.icon}</span>
@@ -193,7 +200,7 @@ export default function FAQPage() {
               ))}
             </div>
 
-            {/* Contact rapide - Masqué sur mobile pour éviter d'alourdir le haut de page */}
+            {/* Contact rapide - Masqué sur mobile */}
             <div className="hidden md:block" style={{ marginTop: '28px', padding: '20px', background: 'rgba(201,169,110,0.07)', border: '1px solid rgba(201,169,110,0.2)' }}>
               <p style={{ fontSize: '12px', fontWeight: 500, color: 'var(--dark)', marginBottom: '8px', marginTop: 0 }}>
                 Pas de réponse ?
@@ -237,7 +244,8 @@ export default function FAQPage() {
               </p>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            {/* Utilisation de la classe CSS globale pour forcer la stabilité sur mobile */}
+            <div className="faq-questions-container md:flex md:flex-col md:gap-[10px]">
               {categorieActive?.questions.map((item, i) => {
                 const key = `${activeCategorie}-${i}`
                 const isOpen = openQuestion === key
@@ -248,11 +256,14 @@ export default function FAQPage() {
                       border: '1px solid',
                       borderColor: isOpen ? 'rgba(201,169,110,0.4)' : 'rgba(201,169,110,0.2)',
                       overflow: 'hidden',
-                      transition: 'border-color 0.2s',
                     }}
                   >
                     <button
-                      onClick={() => setOpenQuestion(isOpen ? null : key)}
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setOpenQuestion(isOpen ? null : key);
+                      }}
                       className="px-4 py-4 sm:px-6"
                       style={{
                         width: '100%',
@@ -264,7 +275,6 @@ export default function FAQPage() {
                         alignItems: 'center',
                         gap: '16px',
                         fontFamily: 'var(--font-sans)',
-                        transition: 'background 0.2s',
                         textAlign: 'left',
                       }}
                     >
@@ -283,7 +293,7 @@ export default function FAQPage() {
                         color: isOpen ? 'var(--gold)' : 'var(--text-muted)',
                         flexShrink: 0,
                         transform: isOpen ? 'rotate(45deg)' : 'none',
-                        transition: 'all 0.2s',
+                        transition: 'transform 0.2s',
                         lineHeight: 1,
                       }}>
                         +
@@ -303,7 +313,7 @@ export default function FAQPage() {
           </div>
         </div>
 
-        {/* CTA Contact Bas de Page (Grid Responsif) */}
+        {/* CTA Contact Bas de Page */}
         <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center px-6 py-8 sm:p-10" style={{ background: 'var(--dark)' }}>
           <div>
             <p style={{ fontSize: '10px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '12px', marginTop: 0 }}>

@@ -63,3 +63,13 @@ body {
 .gamme-card:hover .gamme-bg {
   transform: scale(1.07);
 }
+
+/* Hack de stabilisation pour éviter le Layout Shift sur mobile */
+@media (max-width: 767px) {
+  .faq-questions-container {
+    min-height: 550px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
