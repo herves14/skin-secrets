@@ -32,36 +32,23 @@ export default function CartDrawer() {
 
   return (
     <>
-      {/* Overlay */}
+      {/* Overlay — Version Tailwind responsive avec floutage */}
       {isOpen && (
         <div
           onClick={closeCart}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(26,22,20,0.5)',
-            zIndex: 1998,
-            backdropFilter: 'blur(4px)',
-          }}
+          className="fixed inset-0 bg-[#1a1614]/50 backdrop-blur-[4px]"
+          style={{ zIndex: 1998 }}
         />
       )}
 
-      {/* Drawer */}
+      {/* Drawer — Corrigé pour le Responsive mobile */}
       <div
+        className={`fixed top-0 right-0 h-screen w-full sm:max-w-[420px] shadow-[-20px_0_60px_rgba(0,0,0,0.15)] flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)]`}
         style={{
-          position: 'fixed',
-          top: 0,
-          right: 0,
-          height: '100vh',
-          width: '420px',
           background: 'var(--cream)',
           zIndex: 1999,
-          transform: isOpen ? 'translateX(0)' : 'translateX(100%)',
-          transition: 'transform 0.4s cubic-bezier(0.77,0,0.175,1)',
-          display: 'flex',
-          flexDirection: 'column',
           fontFamily: 'var(--font-sans)',
-          boxShadow: '-20px 0 60px rgba(0,0,0,0.15)',
+          transform: isOpen ? 'translateX(0)' : 'translateX(100%)',
         }}
       >
         {/* Header */}
@@ -125,42 +112,42 @@ export default function CartDrawer() {
                 }}
               >
                 {/* Visual produit */}
-                {/* Visual produit */}
-<div
-  style={{
-    width: '70px',
-    height: '80px',
-    background: 'linear-gradient(135deg, #F5EED8, #C9A96E)',
-    flexShrink: 0,
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontFamily: 'var(--font-serif)',
-    color: 'var(--dark)',
-    textAlign: 'center',
-    padding: '8px',
-    position: 'relative',
-    overflow: 'hidden',
-  }}
->
-  {/* Reflet */}
-  <div style={{
-    position: 'absolute',
-    top: 0,
-    left: '10%',
-    width: '20%',
-    height: '100%',
-    background: 'rgba(255,255,255,0.25)',
-    borderRadius: '50%',
-  }} />
-  <span style={{ fontSize: '9px', fontWeight: 600, letterSpacing: '1px', lineHeight: 1.2, zIndex: 1 }}>
-    BISMID
-  </span>
-  <span style={{ fontSize: '8px', fontStyle: 'italic', fontWeight: 300, letterSpacing: '0.5px', zIndex: 1 }}>
-    Brillance
-  </span>
-</div>
+                <div
+                  style={{
+                    width: '70px',
+                    height: '80px',
+                    background: 'linear-gradient(135deg, #F5EED8, #C9A96E)',
+                    flexShrink: 0,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontFamily: 'var(--font-serif)',
+                    color: 'var(--dark)',
+                    textAlign: 'center',
+                    padding: '8px',
+                    position: 'relative',
+                    overflow: 'hidden',
+                  }}
+                >
+                  {/* Reflet */}
+                  <div style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: '10%',
+                    width: '20%',
+                    height: '100%',
+                    background: 'rgba(255,255,255,0.25)',
+                    borderRadius: '50%',
+                  }} />
+                  <span style={{ fontSize: '9px', fontWeight: 600, letterSpacing: '1px', lineHeight: 1.2, zIndex: 1 }}>
+                    BISMID
+                  </span>
+                  <span style={{ fontSize: '8px', fontStyle: 'italic', fontWeight: 300, letterSpacing: '0.5px', zIndex: 1 }}>
+                    Brillance
+                  </span>
+                </div>
+
                 {/* Info */}
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <h3
@@ -270,7 +257,7 @@ export default function CartDrawer() {
               </span>
             </div>
 
-            {/* Bouton WhatsApp — CTA principal */}
+            {/* Bouton WhatsApp */}
             <button
               onClick={handleWhatsApp}
               style={{

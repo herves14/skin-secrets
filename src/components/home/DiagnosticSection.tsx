@@ -14,17 +14,13 @@ const SKIN_TONES = [
 export default function DiagnosticSection() {
   return (
     <section
+      className="flex flex-col md:grid md:grid-cols-2 gap-12 md:gap-[80px] items-center px-6 py-16 md:px-[60px] md:py-[80px]"
       style={{
         background: 'linear-gradient(135deg, var(--dark) 0%, var(--dark-mid) 100%)',
-        padding: '80px 60px',
-        display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        gap: '80px',
-        alignItems: 'center',
       }}
     >
       {/* Texte */}
-      <div>
+      <div className="w-full">
         <p style={{ fontSize: '10px', letterSpacing: '5px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '14px', fontFamily: 'var(--font-sans)' }}>
           Personnalisation
         </p>
@@ -57,34 +53,31 @@ export default function DiagnosticSection() {
         </Link>
       </div>
 
-      {/* Cercles tons de peau */}
+      {/* Cercles tons de peau — Grille centrée et responsive */}
       <div
+        className="grid grid-cols-3 gap-3.5 justify-center w-full max-w-[240px] md:max-w-none mx-auto"
         style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, 70px)',
-          gap: '14px',
-          justifyContent: 'center',
           perspective: '800px',
           transform: 'rotateY(-8deg) rotateX(4deg)',
         }}
       >
         {SKIN_TONES.map((src, i) => (
-  <Link key={i} href="/diagnostic" style={{ textDecoration: 'none' }}>
-    <img
-      src={src}
-      alt={`Phototype ${i + 1}`}
-      style={{
-        width: '70px',
-        height: '70px',
-        borderRadius: '50%',
-        objectFit: 'cover', // Très important pour ne pas déformer la photo
-        boxShadow: '4px 8px 20px rgba(0,0,0,0.4)',
-        cursor: 'pointer',
-        border: '1px solid rgba(255,255,255,0.1)'
-      }}
-    />
-  </Link>
-  ))}
+          <Link key={i} href="/diagnostic" style={{ textDecoration: 'none' }} className="flex justify-center">
+            <img
+              src={src}
+              alt={`Phototype ${i + 1}`}
+              style={{
+                width: '70px',
+                height: '70px',
+                borderRadius: '50%',
+                objectFit: 'cover',
+                boxShadow: '4px 8px 20px rgba(0,0,0,0.4)',
+                cursor: 'pointer',
+                border: '1px solid rgba(255,255,255,0.1)'
+              }}
+            />
+          </Link>
+        ))}
       </div>
     </section>
   )

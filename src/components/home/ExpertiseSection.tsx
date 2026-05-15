@@ -1,31 +1,25 @@
+'use client'
+
 import Link from 'next/link'
 import SectionHeader from './SectionHeader'
 
 export default function ExpertiseSection() {
   return (
     <section
-      style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        minHeight: '580px',
-      }}
+      className="flex flex-col md:grid md:grid-cols-2 min-h-[580px]"
     >
       {/* Visuel 3D */}
       <div
+        className="w-full flex items-center justify-center p-8 md:p-[60px]"
         style={{
           background: 'linear-gradient(135deg, #3D2C1E 0%, #6B4F3A 50%, #C9A96E 100%)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '60px',
           perspective: '1200px',
         }}
       >
+        {/* Conteneur de l'animation rendu responsive avec Tailwind */}
         <div
+          className="w-[240px] h-[240px] md:w-[320px] md:h-[320px] relative"
           style={{
-            width: '320px',
-            height: '320px',
-            position: 'relative',
             transformStyle: 'preserve-3d',
             animation: 'floatRotate 10s ease-in-out infinite',
           }}
@@ -110,12 +104,9 @@ export default function ExpertiseSection() {
 
       {/* Texte */}
       <div
+        className="flex flex-col justify-center px-6 py-16 md:px-[60px] md:py-[80px]"
         style={{
           background: 'var(--cream)',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          padding: '80px 60px',
         }}
       >
         <SectionHeader
@@ -125,7 +116,7 @@ export default function ExpertiseSection() {
         />
         <p style={{ fontSize: '14px', lineHeight: 1.9, color: 'var(--text-muted)', fontWeight: 300, marginBottom: '14px', fontFamily: 'var(--font-sans)' }}>
           BRILLANCE SKIN, c'est une marque de cosmétiques avec une approche inédite des soins de la peau,
-          prenant en compte les spécificités de chaque phototype, de 1 (peau très claire) à 6 (peau foncée).
+          taking into account the specificities of each phototype, from 1 (very light skin) to 6 (dark skin).
         </p>
         <p style={{ fontSize: '14px', lineHeight: 1.9, color: 'var(--text-muted)', fontWeight: 300, marginBottom: '14px', fontFamily: 'var(--font-sans)' }}>
           Des formules uniques conçues pour sublimer toutes les carnations, des peaux noires, mates et métissées
