@@ -61,7 +61,7 @@ export default function SoinsPreview() {
           gap: '30px' 
         }}>
           {PREVIEW_SOINS.map((soin, i) => (
-            <div key={i} style={{ group: 'true', cursor: 'pointer' }}>
+            <div key={i} className="group cursor-pointer">
               <div style={{ 
                 height: '400px', 
                 overflow: 'hidden', 
