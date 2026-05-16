@@ -27,6 +27,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  height: 100%;
 }
 
 body {
@@ -34,12 +36,14 @@ body {
   background: var(--cream);
   color: var(--text);
   overflow-x: hidden;
+  min-height: 100%;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
 }
 
 .font-serif {
   font-family: var(--font-serif) !important;
 }
-
 
 /* Animations globales */
 .strip-track {

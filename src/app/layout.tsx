@@ -5,7 +5,7 @@ import CartDrawer from '@/components/layout/CartDrawer'
 import PromoBar from '@/components/layout/PromoBar'
 import Footer from '@/components/layout/Footer'
 import { SessionProvider } from '@/components/SessionProvider'
-import { SITE_CONFIG } from '@/config/site' // Import de ta configuration
+import { SITE_CONFIG } from '@/config/site'
 
 export const metadata: Metadata = {
   title: {
@@ -14,19 +14,19 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.description || 'Marque de cosmétiques avec une approche inédite des soins de la peau.',
   icons: {
-    icon: '/favicon.ico', // Assure-toi d'avoir un favicon Brillance Skin
+    icon: '/favicon.ico',
   },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
-      <body>
+    <html lang="fr" style={{ overflowX: 'hidden' }}>
+      <body style={{ overflowX: 'hidden', position: 'relative', minHeight: '100vh' }}>
         <SessionProvider>
           <PromoBar />
           <Navbar />
           <CartDrawer />
-          <main>{children}</main>
+          <main style={{ overflowX: 'hidden' }}>{children}</main>
           <Footer />
         </SessionProvider>
       </body>
