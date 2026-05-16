@@ -8,6 +8,22 @@ datasource db {
   directUrl = env("DATABASE_URL")
 }
 
+model User {
+  id        String   @id @default(cuid())
+  nom       String
+  email     String   @unique
+  password  String
+  role      Role     @default(CLIENT)
+  actif     Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Role {
+  CLIENT
+  ADMIN
+}
+
 model Produit {
   id          String   @id @default(cuid())
   nom         String
