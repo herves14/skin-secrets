@@ -9,6 +9,7 @@ const navItems = [
   { label: 'Dashboard', href: '/admin', icon: '◈' },
   { label: 'Produits', href: '/admin/produits', icon: '⬥' },
   { label: 'Commandes', href: '/admin/commandes', icon: '✦' },
+  { label: 'reservation', href: '/admin/reservation', icon: '✦' },
 ]
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
