@@ -32,7 +32,6 @@ export default function CartDrawer() {
 
   return (
     <>
-      {/* Overlay — Version Tailwind responsive avec floutage */}
       {isOpen && (
         <div
           onClick={closeCart}
@@ -41,7 +40,6 @@ export default function CartDrawer() {
         />
       )}
 
-      {/* Drawer — Corrigé pour le Responsive mobile */}
       <div
         className={`fixed top-0 right-0 h-screen w-full sm:max-w-[420px] shadow-[-20px_0_60px_rgba(0,0,0,0.15)] flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)]`}
         style={{
@@ -111,41 +109,37 @@ export default function CartDrawer() {
                   borderBottom: '1px solid rgba(201,169,110,0.1)',
                 }}
               >
-                {/* Visual produit */}
-                <div
-                  style={{
-                    width: '70px',
-                    height: '80px',
-                    background: 'linear-gradient(135deg, #F5EED8, #C9A96E)',
-                    flexShrink: 0,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontFamily: 'var(--font-serif)',
-                    color: 'var(--dark)',
-                    textAlign: 'center',
-                    padding: '8px',
-                    position: 'relative',
-                    overflow: 'hidden',
-                  }}
-                >
-                  {/* Reflet */}
-                  <div style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: '10%',
-                    width: '20%',
-                    height: '100%',
-                    background: 'rgba(255,255,255,0.25)',
-                    borderRadius: '50%',
-                  }} />
-                  <span style={{ fontSize: '9px', fontWeight: 600, letterSpacing: '1px', lineHeight: 1.2, zIndex: 1 }}>
-                    BISMID
-                  </span>
-                  <span style={{ fontSize: '8px', fontStyle: 'italic', fontWeight: 300, letterSpacing: '0.5px', zIndex: 1 }}>
-                    Brillance
-                  </span>
+                {/* Image produit */}
+                <div style={{ width: '70px', height: '80px', flexShrink: 0, overflow: 'hidden' }}>
+                  {item.produit.image ? (
+                    <img
+                      src={item.produit.image}
+                      alt={item.produit.nom}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  ) : (
+                    <div style={{
+                      width: '100%', height: '100%',
+                      background: 'linear-gradient(135deg, #F5EED8, #C9A96E)',
+                      display: 'flex', flexDirection: 'column',
+                      alignItems: 'center', justifyContent: 'center',
+                      fontFamily: 'var(--font-serif)', color: 'var(--dark)',
+                      textAlign: 'center', padding: '8px',
+                      position: 'relative', overflow: 'hidden',
+                    }}>
+                      <div style={{
+                        position: 'absolute', top: 0, left: '10%',
+                        width: '20%', height: '100%',
+                        background: 'rgba(255,255,255,0.25)', borderRadius: '50%',
+                      }} />
+                      <span style={{ fontSize: '9px', fontWeight: 600, letterSpacing: '1px', lineHeight: 1.2, zIndex: 1 }}>
+                        BISMID
+                      </span>
+                      <span style={{ fontSize: '8px', fontStyle: 'italic', fontWeight: 300, letterSpacing: '0.5px', zIndex: 1 }}>
+                        Brillance
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Info */}
@@ -174,10 +168,8 @@ export default function CartDrawer() {
                         style={{
                           width: '26px', height: '26px',
                           border: '1px solid rgba(201,169,110,0.4)',
-                          background: 'none',
-                          cursor: 'pointer',
-                          fontSize: '14px',
-                          color: 'var(--text)',
+                          background: 'none', cursor: 'pointer',
+                          fontSize: '14px', color: 'var(--text)',
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                         }}
                       >
@@ -191,10 +183,8 @@ export default function CartDrawer() {
                         style={{
                           width: '26px', height: '26px',
                           border: '1px solid rgba(201,169,110,0.4)',
-                          background: 'none',
-                          cursor: 'pointer',
-                          fontSize: '14px',
-                          color: 'var(--text)',
+                          background: 'none', cursor: 'pointer',
+                          fontSize: '14px', color: 'var(--text)',
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                         }}
                       >
@@ -202,7 +192,7 @@ export default function CartDrawer() {
                       </button>
                     </div>
                     <span style={{ fontFamily: 'var(--font-serif)', fontSize: '17px', fontWeight: 500, color: 'var(--dark)' }}>
-                      {(item.produit.prix * item.quantite).toFixed(2)}€
+                      {new Intl.NumberFormat('fr-FR').format(item.produit.prix * item.quantite)} FCFA
                     </span>
                   </div>
                 </div>
@@ -211,14 +201,10 @@ export default function CartDrawer() {
                 <button
                   onClick={() => removeItem(item.produit.id)}
                   style={{
-                    background: 'none',
-                    border: 'none',
-                    cursor: 'pointer',
-                    color: 'var(--text-muted)',
-                    fontSize: '16px',
-                    alignSelf: 'flex-start',
-                    padding: '4px',
-                    transition: 'color 0.2s',
+                    background: 'none', border: 'none',
+                    cursor: 'pointer', color: 'var(--text-muted)',
+                    fontSize: '16px', alignSelf: 'flex-start',
+                    padding: '4px', transition: 'color 0.2s',
                   }}
                 >
                   ×
@@ -253,7 +239,7 @@ export default function CartDrawer() {
                 Total
               </span>
               <span style={{ fontFamily: 'var(--font-serif)', fontSize: '24px', fontWeight: 500, color: 'var(--dark)' }}>
-                {getTotal().toFixed(2)}€
+                {new Intl.NumberFormat('fr-FR').format(getTotal())} FCFA
               </span>
             </div>
 
@@ -261,22 +247,14 @@ export default function CartDrawer() {
             <button
               onClick={handleWhatsApp}
               style={{
-                width: '100%',
-                padding: '16px',
-                background: '#25D366',
-                color: 'white',
-                border: 'none',
-                fontSize: '11px',
-                letterSpacing: '2px',
-                textTransform: 'uppercase',
-                cursor: 'pointer',
-                fontFamily: 'var(--font-sans)',
-                fontWeight: 500,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '10px',
-                marginBottom: '10px',
+                width: '100%', padding: '16px',
+                background: '#25D366', color: 'white',
+                border: 'none', fontSize: '11px',
+                letterSpacing: '2px', textTransform: 'uppercase',
+                cursor: 'pointer', fontFamily: 'var(--font-sans)',
+                fontWeight: 500, display: 'flex',
+                alignItems: 'center', justifyContent: 'center',
+                gap: '10px', marginBottom: '10px',
                 transition: 'background 0.2s',
               }}
             >
@@ -288,15 +266,11 @@ export default function CartDrawer() {
             <button
               onClick={handleVoirPanier}
               style={{
-                width: '100%',
-                padding: '13px',
-                background: 'none',
-                color: 'var(--text-muted)',
+                width: '100%', padding: '13px',
+                background: 'none', color: 'var(--text-muted)',
                 border: '1px solid rgba(201,169,110,0.3)',
-                fontSize: '10px',
-                letterSpacing: '2px',
-                textTransform: 'uppercase',
-                cursor: 'pointer',
+                fontSize: '10px', letterSpacing: '2px',
+                textTransform: 'uppercase', cursor: 'pointer',
                 fontFamily: 'var(--font-sans)',
               }}
             >
