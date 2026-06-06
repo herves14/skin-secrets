@@ -97,7 +97,7 @@ export const useCartStore = create<CartStore>()(
 
       getWhatsAppMessage: () => {
         const { items, getTotal } = get()
-        const shopName = process.env.NEXT_PUBLIC_SHOP_NAME || 'BRILLANCE SKIN'
+        const shopName = process.env.NEXT_PUBLIC_SHOP_NAME || 'Skin Secrets'
         if (items.length === 0) return ''
 
         const lignes = items
@@ -121,7 +121,7 @@ export const useCartStore = create<CartStore>()(
 
       commanderViaWhatsApp: async () => {
         const { items, getTotal, clearCart } = get()
-        const shopName = process.env.NEXT_PUBLIC_SHOP_NAME || 'BRILLANCE SKIN'
+        const shopName = process.env.NEXT_PUBLIC_SHOP_NAME || 'Skin Secrets'
         const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
 
         if (items.length === 0) return

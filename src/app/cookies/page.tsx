@@ -26,7 +26,7 @@ export default function CookiesPage() {
           <p className="m-0" style={{ fontSize: '14px', lineHeight: 1.9, color: 'var(--text-muted)', fontWeight: 300 }}>
             Un cookie est un petit fichier texte déposé sur votre appareil lors de la visite d'un site.
             Cette page vous explique quels cookies nous utilisons sur{' '}
-            <strong style={{ color: 'var(--dark)' }}>BRILLANCE SKIN</strong> et comment vous pouvez
+            <strong style={{ color: 'var(--dark)' }}>Skin Secrets</strong> et comment vous pouvez
             les gérer.
           </p>
         </div>
@@ -151,7 +151,7 @@ export default function CookiesPage() {
           <p style={{ fontFamily: 'var(--font-serif)', fontSize: '22px', fontWeight: 300, color: 'white', marginBottom: '16px', marginTop: 0 }}>
             Des questions sur nos cookies ?
           </p>
-          <a href="mailto:contact@bismidbrillance.com" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'var(--gold)', color: 'var(--dark)', padding: '14px 32px', textDecoration: 'none', fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', fontFamily: 'var(--font-sans)', fontWeight: 500 }}>
+          <a href="mailto:contact@bismidSkin Secrets.com" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'var(--gold)', color: 'var(--dark)', padding: '14px 32px', textDecoration: 'none', fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', fontFamily: 'var(--font-sans)', fontWeight: 500 }}>
             Nous contacter →
           </a>
         </div>

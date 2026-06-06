@@ -163,7 +163,7 @@ export default function PanierPage() {
                   >
                     BISMID
                     <br />
-                    <em style={{ fontWeight: 300 }}>Brillance</em>
+                    <em style={{ fontWeight: 300 }}>Skin Secrets</em>
                   </span>
                 </div>
 

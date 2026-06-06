@@ -124,7 +124,7 @@ export default function BlogPage() {
           Conseils & Expertise
         </p>
         <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(28px, 4.5vw, 48px)', fontWeight: 300, color: 'white', marginBottom: '16px', marginTop: 0, lineHeight: 1.2 }}>
-          Le Journal BRILLANCE SKIN
+          Le Journal Skin Secrets
         </h1>
         <p className="m-0" style={{ fontSize: '13px', color: 'rgba(255,255,255,0.5)', fontWeight: 300, maxWidth: '520px', margin: '0 auto', lineHeight: 1.8 }}>
           Conseils d'experts, routines sur-mesure, décryptages d'ingrédients et actualités beauté pour chaque carnation.

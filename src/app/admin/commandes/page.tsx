@@ -120,7 +120,7 @@ export default function AdminCommandesPage() {
 
   const handleRelanceWhatsApp = (commande: Commande) => {
     const ref = commande.reference.slice(-8).toUpperCase()
-    const shopName = process.env.NEXT_PUBLIC_SHOP_NAME || 'BRILLANCE SKIN'
+    const shopName = process.env.NEXT_PUBLIC_SHOP_NAME || 'Skin Secrets'
     const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
     const items = commande.items as CommandeItem[]
     const lignes = items
@@ -228,7 +228,7 @@ export default function AdminCommandesPage() {
     const { jsPDF } = await import('jspdf')
     await import('jspdf-autotable')
 
-    const shopName = process.env.NEXT_PUBLIC_SHOP_NAME || 'BRILLANCE SKIN'
+    const shopName = process.env.NEXT_PUBLIC_SHOP_NAME || 'Skin Secrets'
     const dateLabel = dateFrom && dateTo
       ? `Du ${formatDateFr(dateFrom)} au ${formatDateFr(dateTo)}`
       : dateFrom ? `Le ${formatDateFr(dateFrom)}` : 'Toutes les commandes'

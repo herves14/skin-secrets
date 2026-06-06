@@ -207,7 +207,7 @@ export default function ProduitForm({ produit, mode }: Props) {
             value={form.nom}
             onChange={handleChange}
             required
-            placeholder="Ex: Savon Brillance Bismid"
+            placeholder="Ex: Savon Skin Secrets Bismid"
             style={inputStyle}
           />
         </div>

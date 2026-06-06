@@ -136,7 +136,7 @@ export default function CartDrawer() {
                         BISMID
                       </span>
                       <span style={{ fontSize: '8px', fontStyle: 'italic', fontWeight: 300, letterSpacing: '0.5px', zIndex: 1 }}>
-                        Brillance
+                        Skin Secrets
                       </span>
                     </div>
                   )}

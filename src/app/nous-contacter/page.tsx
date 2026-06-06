@@ -23,7 +23,7 @@ export default function NousContacterPage() {
 
     const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
     const message = encodeURIComponent(
-      `📩 *NOUVEAU MESSAGE — BRILLANCE SKIN*\n` +
+      `📩 *NOUVEAU MESSAGE — Skin Secrets*\n` +
       `━━━━━━━━━━━━━━━━━━━━━\n\n` +
       `*Nom :* ${form.nom}\n` +
       `*Email :* ${form.email}\n` +
@@ -89,7 +89,7 @@ export default function NousContacterPage() {
           </a>
 
           {/* Email */}
-          <a href="mailto:contact@bismidbrillance.com" className="block" style={{ textDecoration: 'none' }}>
+          <a href="mailto:contact@bismidSkin Secrets.com" className="block" style={{ textDecoration: 'none' }}>
             <div style={{
               padding: '28px 24px',
               background: 'white',
@@ -102,7 +102,7 @@ export default function NousContacterPage() {
                 Email
               </p>
               <p className="break-all" style={{ fontSize: '12px', color: 'var(--gold)', fontWeight: 400, marginBottom: '8px', marginTop: 0 }}>
-                contact@bismidbrillance.com
+                contact@bismidSkin Secrets.com
               </p>
               <p style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.5, margin: 0 }}>
                 Réponse sous 24h ouvrées

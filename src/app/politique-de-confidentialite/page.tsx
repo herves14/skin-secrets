@@ -63,7 +63,7 @@ export default function PolitiqueConfidentialitePage() {
               fontWeight: 300,
             }}
           >
-            Chez <strong style={{ color: 'var(--dark)', fontWeight: 500 }}>BRILLANCE SKIN</strong>,
+            Chez <strong style={{ color: 'var(--dark)', fontWeight: 500 }}>Skin Secrets</strong>,
             la protection de vos données personnelles est une priorité. Cette politique
             de confidentialité vous explique quelles données nous collectons, pourquoi
             nous les collectons et comment nous les utilisons, conformément au
@@ -90,9 +90,9 @@ export default function PolitiqueConfidentialitePage() {
                     color: 'var(--text)',
                   }}
                 >
-                  <strong>BRILLANCE SKIN</strong><br />
+                  <strong>Skin Secrets</strong><br />
                   Adresse : Cotonou, Bénin<br />
-                  Email : contact@bismidbrillance.com<br />
+                  Email : contact@bismidSkin Secrets.com<br />
                   WhatsApp : disponible sur le site
                 </div>
               </>
@@ -298,7 +298,7 @@ export default function PolitiqueConfidentialitePage() {
                 </div>
                 <p style={{ marginTop: '20px', fontSize: '13px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.7 }}>
                   Pour exercer vos droits, contactez-nous à{' '}
-                  <strong style={{ color: 'var(--dark)' }}>contact@bismidbrillance.com</strong>.
+                  <strong style={{ color: 'var(--dark)' }}>contact@bismidSkin Secrets.com</strong>.
                   Nous nous engageons à répondre dans un délai de 30 jours.
                 </p>
               </>
@@ -456,7 +456,7 @@ export default function PolitiqueConfidentialitePage() {
             Notre équipe est disponible pour répondre à toutes vos questions.
           </p>
           <a
-            href="mailto:contact@bismidbrillance.com"
+            href="mailto:contact@bismidSkin Secrets.com"
             style={{
               display: 'inline-flex',
               alignItems: 'center',

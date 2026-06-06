@@ -2,6 +2,7 @@
 
 import { useCartStore } from '@/store/cartStore'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
 const menus = [
@@ -45,7 +46,6 @@ export default function Navbar() {
   const [count, setCount] = useState(0)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-  // Fix hydration — lit le count uniquement côté client
   useEffect(() => {
     const update = () => setCount(useCartStore.getState().getCount())
     update()
@@ -56,7 +56,6 @@ export default function Navbar() {
   return (
     <>
       <style>{`
-        /* Desktop Hover Dropdown */
         .nav-item:hover .nav-dropdown {
           display: block !important;
         }
@@ -64,8 +63,6 @@ export default function Navbar() {
           color: var(--gold) !important;
           padding-left: 32px !important;
         }
-
-        /* Responsive Logic */
         @media (max-width: 1100px) {
           .desktop-menu {
             display: none !important;
@@ -119,17 +116,14 @@ export default function Navbar() {
 
         {/* Logo */}
         <Link href="/" style={{ textDecoration: 'none', flexShrink: 0, marginRight: 'auto' }}>
-          <span
-            style={{
-              fontFamily: 'var(--font-serif)',
-              fontSize: 'clamp(16px, 4vw, 22px)',
-              fontWeight: 600,
-              letterSpacing: '3px',
-              color: 'var(--dark)',
-            }}
-          >
-            BRILLANCE <span style={{ color: 'var(--gold)' }}>SKIN</span>
-          </span>
+          <Image
+            src="/logo.png"
+            alt="Skin Secrets"
+            width={140}
+            height={55}
+            style={{ objectFit: 'contain', height: '55px', width: 'auto' }}
+            priority
+          />
         </Link>
 
         {/* Menu Desktop */}
@@ -146,11 +140,7 @@ export default function Navbar() {
           }}
         >
           {menus.map((menu) => (
-            <li
-              key={menu.label}
-              className="nav-item"
-              style={{ position: 'relative' }}
-            >
+            <li key={menu.label} className="nav-item" style={{ position: 'relative' }}>
               <Link
                 href={menu.href}
                 style={{
@@ -213,15 +203,8 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Actions (Boutique & Panier) */}
-        <div
-          style={{
-            display: 'flex',
-            gap: '15px',
-            alignItems: 'center',
-            flexShrink: 0,
-          }}
-        >
+        {/* Actions */}
+        <div style={{ display: 'flex', gap: '15px', alignItems: 'center', flexShrink: 0 }}>
           <Link
             href="/boutique"
             className="desktop-menu"
@@ -276,7 +259,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Menu Mobile (Overlay) */}
+        {/* Menu Mobile */}
         {isMenuOpen && (
           <div
             style={{

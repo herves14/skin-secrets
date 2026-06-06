@@ -17,7 +17,7 @@ const handler = NextAuth({
           return {
             id: '1',
             email: process.env.ADMIN_EMAIL,
-            name: 'Admin BRILLANCE SKIN',
+            name: 'Admin SKIN SECRETS',
           }
         }
         return null

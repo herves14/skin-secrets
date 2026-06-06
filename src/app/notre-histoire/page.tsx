@@ -77,7 +77,7 @@ export default function NotreHistoirePage() {
           </h2>
           <div style={{ width: '56px', height: '1px', background: 'var(--gold)', marginBottom: '28px' }} />
           <p style={{ fontSize: '14px', lineHeight: 1.9, color: 'var(--text-muted)', fontWeight: 300, marginBottom: '16px', marginTop: 0 }}>
-            BRILLANCE SKIN est née d'un constat : les soins cosmétiques disponibles sur le marché
+            Skin Secrets est née d'un constat : les soins cosmétiques disponibles sur le marché
             étaient pensés pour un seul type de peau. Les peaux noires, mates et métissées — majoritaires
             en Afrique et dans la diaspora — étaient reléguées au second plan.
           </p>
@@ -105,7 +105,7 @@ export default function NotreHistoirePage() {
           </p>
           <p style={{ fontSize: '14px', lineHeight: 1.9, color: 'rgba(255,255,255,0.6)', fontWeight: 300, margin: 0 }}>
             Des peaux très claires (phototype 1) aux peaux très foncées (phototype 6), chaque gamme
-            BRILLANCE SKIN est conçue pour répondre aux besoins spécifiques de chaque carnation,
+            Skin Secrets est conçue pour répondre aux besoins spécifiques de chaque carnation,
             avec des actifs sélectionnés pour leur efficacité et leur tolérance.
           </p>
         </div>
@@ -244,7 +244,7 @@ export default function NotreHistoirePage() {
           <em style={{ color: 'var(--gold-light)', fontStyle: 'italic' }}>pensés pour vous</em>
         </h2>
         <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)', fontWeight: 300, maxWidth: '480px', margin: '0 auto 40px', lineHeight: 1.8 }}>
-          Chaque produit BRILLANCE SKIN est une promesse : sublimer votre peau,
+          Chaque produit Skin Secrets est une promesse : sublimer votre peau,
           respecter votre carnation, révéler votre éclat naturel.
         </p>
         <a

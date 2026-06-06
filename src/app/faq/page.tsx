@@ -61,7 +61,7 @@ const categories = [
     questions: [
       {
         q: 'Comment choisir le produit adapté à ma peau ?',
-        r: 'Chaque produit BRILLANCE SKIN est conçu pour des phototypes spécifiques (de I à VI). Consultez les descriptions produits qui indiquent clairement les phototypes recommandés. Vous pouvez aussi faire notre diagnostic en ligne ou nous contacter via WhatsApp pour des conseils personnalisés.',
+        r: 'Chaque produit Skin Secrets est conçu pour des phototypes spécifiques (de I à VI). Consultez les descriptions produits qui indiquent clairement les phototypes recommandés. Vous pouvez aussi faire notre diagnostic en ligne ou nous contacter via WhatsApp pour des conseils personnalisés.',
       },
       {
         q: 'Les produits sont-ils adaptés aux peaux sensibles ?',

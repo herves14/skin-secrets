@@ -49,7 +49,7 @@ export default function NewsletterSection() {
         Restez informé
       </p>
       <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(26px, 3vw, 42px)', fontWeight: 300, color: 'var(--dark)', marginBottom: '12px' }}>
-        La Newsletter BRILLANCE SKIN
+        La Newsletter Skin Secrets
       </h2>
       <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '36px', fontWeight: 300, fontFamily: 'var(--font-sans)' }}>
         Recevez en avant-première nos nouveaux produits et offres exclusives.

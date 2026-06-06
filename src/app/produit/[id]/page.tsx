@@ -306,9 +306,9 @@ export default function ProduitPage() {
                         lineHeight: 1.4,
                       }}
                     >
-                      BISMID
+                      SKIN SECRETS
                       <br />
-                      BRILLANCE
+                      SKIN SECRETS
                       <br />
                       <em style={{ fontWeight: 300, fontSize: '11px' }}>Paris</em>
                     </span>

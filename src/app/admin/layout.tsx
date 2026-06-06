@@ -55,7 +55,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div style={{ padding: '32px 24px', borderBottom: '1px solid rgba(201,169,110,0.1)' }}>
           <Link href="/" style={{ textDecoration: 'none' }}>
             <span style={{ fontFamily: 'var(--font-serif)', fontSize: '18px', fontWeight: 600, letterSpacing: '2px', color: 'white' }}>
-              BISMID <span style={{ color: 'var(--gold)' }}>BRILLANCE</span>
+              BISMID <span style={{ color: 'var(--gold)' }}>Skin Secrets</span>
             </span>
           </Link>
           <p style={{ fontSize: '9px', letterSpacing: '3px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', marginTop: '6px' }}>

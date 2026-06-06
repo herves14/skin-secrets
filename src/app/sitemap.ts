@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.brillances-skin.com'
+  const baseUrl = 'https://www.Skin Secretss-skin.com'
 
   return [
     {

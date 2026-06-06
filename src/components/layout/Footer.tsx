@@ -73,7 +73,7 @@ export default function Footer() {
                 marginBottom: '18px',
               }}
             >
-              BRILLANCE <span style={{ color: 'var(--gold)' }}>SKIN</span>
+              Skin Secrets <span style={{ color: 'var(--gold)' }}>SKIN</span>
             </span>
           </Link>
 
@@ -145,7 +145,7 @@ export default function Footer() {
             margin: 0,
           }}
         >
-          BRILLANCE SKIN {currentYear} — Tous droits réservés
+          Skin Secrets {currentYear} — Tous droits réservés
         </p>
         
         {/* Zone passerelles de paiement locales & internationales */}

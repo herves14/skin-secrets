@@ -59,7 +59,7 @@ export default function AdminLoginPage() {
               color: 'white',
             }}
           >
-            BISMID <span style={{ color: 'var(--gold)' }}>BRILLANCE</span>
+            BISMID <span style={{ color: 'var(--gold)' }}>Skin Secrets</span>
           </span>
           <p
             style={{
@@ -141,7 +141,7 @@ export default function AdminLoginPage() {
                   outline: 'none',
                   letterSpacing: '0.5px',
                 }}
-                placeholder="admin@bismidbrillance.com"
+                placeholder="admin@bismidSkin Secrets.com"
               />
             </div>
 

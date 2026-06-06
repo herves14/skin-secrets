@@ -57,7 +57,7 @@ const questions: Question[] = [
       { label: 'Très sèche — rugosités', valeur: 'tres_seche', icon: '🌵' },
       { label: 'Normale — équilibrée', valeur: 'normale', icon: '✨' },
       { label: 'Mixte — zone T grasse', valeur: 'mixte', icon: '⚖️' },
-      { label: 'Grasse — brillances', valeur: 'grasse', icon: '💧' },
+      { label: 'Grasse — Skin Secretss', valeur: 'grasse', icon: '💧' },
       { label: 'Sensible — rougeurs', valeur: 'sensible', icon: '🌸' },
     ],
   },

@@ -23,11 +23,11 @@ export default function MentionsLegalesPage() {
             titre: 'Éditeur du site',
             contenu: (
               <div style={{ background: 'var(--cream-deep)', border: '1px solid rgba(201,169,110,0.2)', padding: '24px', lineHeight: 2.2, fontSize: '13px', color: 'var(--text)' }}>
-                <strong style={{ fontSize: '15px', fontFamily: 'var(--font-serif)' }}>BRILLANCE SKIN</strong><br />
+                <strong style={{ fontSize: '15px', fontFamily: 'var(--font-serif)' }}>Skin Secrets</strong><br />
                 Forme juridique : Entreprise individuelle<br />
                 Siège social : Cotonou, République du Bénin<br />
-                Email : contact@bismidbrillance.com<br />
-                Directeur de publication : Gérant de BRILLANCE SKIN
+                Email : contact@bismidSkin Secrets.com<br />
+                Directeur de publication : Gérant de Skin Secrets
               </div>
             ),
           },
@@ -51,12 +51,12 @@ export default function MentionsLegalesPage() {
             titre: 'Propriété intellectuelle',
             contenu: (
               <p style={{ lineHeight: 1.9, fontWeight: 300, margin: 0 }}>
-                L'ensemble des éléments constituant le site BRILLANCE SKIN (structure, textes, logos,
-                images, visuels produits, charte graphique) est la propriété exclusive de BRILLANCE SKIN
+                L'ensemble des éléments constituant le site Skin Secrets (structure, textes, logos,
+                images, visuels produits, charte graphique) est la propriété exclusive de Skin Secrets
                 et est protégé par les lois relatives à la propriété intellectuelle. Toute reproduction,
                 représentation, modification, publication, adaptation ou exploitation de tout ou partie
                 des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite sans
-                l'autorisation écrite préalable de BRILLANCE SKIN.
+                l'autorisation écrite préalable de Skin Secrets.
               </p>
             ),
           },
@@ -65,10 +65,10 @@ export default function MentionsLegalesPage() {
             titre: 'Limitation de responsabilité',
             contenu: (
               <p style={{ lineHeight: 1.9, fontWeight: 300, margin: 0 }}>
-                BRILLANCE SKIN s'efforce d'assurer l'exactitude et la mise à jour des informations
-                diffusées sur ce site. Cependant, BRILLANCE SKIN ne peut garantir l'exactitude,
+                Skin Secrets s'efforce d'assurer l'exactitude et la mise à jour des informations
+                diffusées sur ce site. Cependant, Skin Secrets ne peut garantir l'exactitude,
                 la précision ou l'exhaustivité des informations mises à disposition sur ce site.
-                En conséquence, BRILLANCE SKIN décline toute responsabilité pour toute imprécision,
+                En conséquence, Skin Secrets décline toute responsabilité pour toute imprécision,
                 inexactitude ou omission portant sur des informations disponibles sur ce site, ainsi que
                 pour tous dommages résultant d'une intrusion frauduleuse d'un tiers ou d'une indisponibilité
                 temporaire du site.
@@ -80,11 +80,11 @@ export default function MentionsLegalesPage() {
             titre: 'Liens hypertextes',
             contenu: (
               <p style={{ lineHeight: 1.9, fontWeight: 300, margin: 0 }}>
-                Le site peut contenir des liens vers d'autres sites internet. BRILLANCE SKIN n'est
+                Le site peut contenir des liens vers d'autres sites internet. Skin Secrets n'est
                 pas responsable du contenu de ces sites tiers et ne peut être tenu responsable de
                 tout dommage ou préjudice résultant de l'utilisation de ces sites. La présence de
                 liens vers des sites tiers ne constitue pas une validation de ces sites ou de leur
-                contenu par BRILLANCE SKIN.
+                contenu par Skin Secrets.
               </p>
             ),
           },

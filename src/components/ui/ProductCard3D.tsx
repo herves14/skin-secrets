@@ -277,7 +277,7 @@ export default function ProductCard3D({ produit, index = 0 }: Props) {
                     >
                       BISMID
                       <br />
-                      BRILLANCE
+                      Skin Secrets
                       <br />
                       <span style={{ fontStyle: 'italic', fontWeight: 300, fontSize: '8px' }}>
                         Paris

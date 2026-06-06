@@ -45,7 +45,7 @@ export async function POST(request: Request) {
     // 5. ENVOI RÉEL
     const result: any = await new Promise((resolve, reject) => {
       const uploadStream = cloudinary.uploader.upload_stream(
-        { folder: "brillance-skin" },
+        { folder: "skin-secrets" },
         (error, result) => {
           if (error) reject(error);
           else resolve(result);

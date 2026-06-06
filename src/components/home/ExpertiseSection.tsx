@@ -44,7 +44,7 @@ export default function ExpertiseSection() {
           >
             <div style={{ position: 'absolute', top: '8%', left: '12%', width: '20%', height: '80%', background: 'rgba(255,255,255,0.3)', borderRadius: '50%' }} />
             <span style={{ fontFamily: 'var(--font-serif)', fontSize: '9px', fontWeight: 600, color: '#5C3D1E', textAlign: 'center', letterSpacing: '1px', zIndex: 1, lineHeight: 1.4 }}>
-              BISMID<br /><em style={{ fontWeight: 300 }}>Brillance</em>
+              BISMID<br /><em style={{ fontWeight: 300 }}>Skin Secrets</em>
             </span>
           </div>
 
@@ -115,7 +115,7 @@ export default function ExpertiseSection() {
           center={false}
         />
         <p style={{ fontSize: '14px', lineHeight: 1.9, color: 'var(--text-muted)', fontWeight: 300, marginBottom: '14px', fontFamily: 'var(--font-sans)' }}>
-          BRILLANCE SKIN, c'est une marque de cosmétiques avec une approche inédite des soins de la peau,
+          Skin Secrets, c'est une marque de cosmétiques avec une approche inédite des soins de la peau,
           taking into account the specificities of each phototype, from 1 (very light skin) to 6 (dark skin).
         </p>
         <p style={{ fontSize: '14px', lineHeight: 1.9, color: 'var(--text-muted)', fontWeight: 300, marginBottom: '14px', fontFamily: 'var(--font-sans)' }}>

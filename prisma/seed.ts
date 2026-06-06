@@ -7,11 +7,11 @@ async function main() {
   const hashedPassword = await bcrypt.hash('BismidAdmin2025!', 12)
 
   const admin = await prisma.user.upsert({
-    where: { email: 'admin@bismidbrillance.com' },
+    where: { email: 'admin@bismidSkin Secrets.com' },
     update: {},
     create: {
       nom: 'Admin',
-      email: 'admin@bismidbrillance.com',
+      email: 'admin@bismidSkin Secrets.com',
       password: hashedPassword,
       role: 'ADMIN',
     },

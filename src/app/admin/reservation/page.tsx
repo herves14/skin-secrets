@@ -78,7 +78,7 @@ export default function AdminReservationPage() {
     const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
     const message = encodeURIComponent(
       `Bonjour ${r.name} 👋\n\n` +
-      `Nous confirmons votre rendez-vous chez *${process.env.NEXT_PUBLIC_SHOP_NAME || 'BRILLANCE SKIN'}*.\n\n` +
+      `Nous confirmons votre rendez-vous chez *${process.env.NEXT_PUBLIC_SHOP_NAME || 'Skin Secrets'}*.\n\n` +
       `📅 *Date :* ${formatDate(r.date)}\n` +
       `🕐 *Heure :* ${r.slot}\n\n` +
       `Merci de nous contacter si vous souhaitez modifier ou annuler votre rendez-vous. 🙏`

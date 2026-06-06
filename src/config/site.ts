@@ -1,6 +1,6 @@
 // src/config/site.ts
 export const SITE_CONFIG = {
-  name: "BRILLANCE SKIN",
+  name: "Skin Secrets",
   description: "Expert en soins esthétiques et cosmétiques de luxe.",
-  url: "https://brillanceskin.com", // Ton futur domaine
+  url: "https://skinsecrets.com", // Ton futur domaine
 };
